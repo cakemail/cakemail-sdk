@@ -1,0 +1,9 @@
+/* generated using openapi-typescript-codegen -- do not edit */
+/* istanbul ignore file */
+/* tslint:disable */
+/* eslint-disable */
+import type { DomainsFullResponse } from './DomainsFullResponse';
+export type DomainsResponse = {
+    data: DomainsFullResponse;
+};
+
