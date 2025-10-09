@@ -1,0 +1,35 @@
+# Source files
+src/
+tsconfig.json
+jest.config.js
+.eslintrc.js
+
+# Tests
+**/__tests__/
+*.test.ts
+coverage/
+
+# Development
+.github/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# CI/CD
+.travis.yml
+.gitlab-ci.yml
+
+# Documentation source
+docs/
+
+# Git
+.git/
+.gitignore
+
+# Misc
+.DS_Store
+Thumbs.db
+*.log
+.env*
