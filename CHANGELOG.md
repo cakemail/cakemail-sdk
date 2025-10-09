@@ -5,6 +5,127 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2025-10-09
+
+### 🎉 Major Release: 100% API Coverage
+
+This major release achieves **100% coverage of the Cakemail API** through OpenAPI code generation, expanding from 72 operations (31%) to **232 operations (100%)** across 30 service classes.
+
+### Added
+
+#### 30 Generated Service Classes
+All services use the existing TokenManager for OAuth 2.0 authentication:
+
+**New Resources (Previously Unavailable):**
+- **SenderService** (7 operations) - Sender management and email verification
+- **TemplateService** (6 operations) - Email template management
+- **SubAccountService** (10 operations) - Multi-tenant sub-account operations
+- **UserService** (15 operations) - Team member and user management
+- **DomainService** (3 operations) - Domain configuration
+- **DkimService** (4 operations) - DKIM key management
+- **WorkflowService** (15 operations) - Marketing automation workflows
+- **ActionService** (8 operations) - Workflow action configuration
+- **TransactionalEmailService** (10 operations) - Transactional email templates
+- **FormService** (5 operations) - Lead capture forms
+- **LogService** (12 operations) - Activity logs and audit trails
+- **TaskService** (3 operations) - Async task monitoring
+- **CampaignBlueprintService** (3 operations) - Campaign templates
+- **WorkflowBlueprintService** (4 operations) - Workflow templates
+- **SystemEmailService** (3 operations) - System email configuration
+- **LogoService** (2 operations) - Brand logo management
+- **LinksService** (1 operation) - Link tracking
+- **TokenService** (3 operations) - Token management
+
+**Enhanced Coverage (Generated Versions):**
+- **AccountService** - Complete account management
+- **CampaignService** - Full campaign operations
+- **ContactService** - Comprehensive contact management
+- **ListService** - Complete list operations
+- **SegmentService** - Segmentation with all filters
+- **ReportService** - Analytics and reporting
+- **WebhookService** - Webhook configuration
+- **CustomAttributeService** - Custom field management
+- **InterestService** - Contact interests
+- **TagsService** - Contact tagging
+- **SuppressedEmailService** - Suppression list management
+- **EmailApiService** - Email API v2
+
+### Changed
+
+#### Breaking Changes
+- **Minimum Node.js version**: Now requires Node.js 18+ (was 16+)
+- **Service Access Pattern**: New generated services use static methods:
+  ```typescript
+  // Old (still supported but deprecated)
+  await client.campaigns.list();
+
+  // New (recommended)
+  await client.campaignService.listCampaigns({ accountId: 123 });
+  ```
+
+#### Deprecations
+Legacy resource clients are deprecated but remain functional for backward compatibility:
+- `client.accounts` → Use `client.accountService`
+- `client.contacts` → Use `client.contactService`
+- `client.lists` → Use `client.listService`
+- `client.campaigns` → Use `client.campaignService`
+- `client.segments` → Use `client.segmentService`
+- `client.reports` → Use `client.reportService`
+- `client.webhooks` → Use `client.webhookService`
+- `client.email` → Use `client.emailApiService`
+- `client.customAttributes` → Use `client.customAttributeService`
+
+### Technical Improvements
+- **Type Safety**: 494 TypeScript models for complete type coverage
+- **Code Generation**: Automated SDK generation from OpenAPI spec
+- **Authentication**: Integrated TokenManager with generated services
+- **Maintainability**: Regenerate SDK when API changes
+- **Documentation**: JSDoc comments on all operations
+
+### Migration Guide
+
+#### Using New Services
+```typescript
+import { CakemailClient } from 'cakemail-sdk';
+
+const client = new CakemailClient({
+  email: 'user@example.com',
+  password: 'password'
+});
+
+// List senders (new in v2.0.0)
+const senders = await client.senderService.listSenders({
+  accountId: 123,
+  page: 1,
+  perPage: 50
+});
+
+// List templates (new in v2.0.0)
+const templates = await client.templateService.listTemplates({
+  accountId: 123
+});
+
+// Create workflow (new in v2.0.0)
+const workflow = await client.workflowService.createWorkflow({
+  accountId: 123,
+  requestBody: { name: 'Welcome Series' }
+});
+```
+
+#### Backward Compatibility
+```typescript
+// Legacy clients still work (deprecated)
+const campaigns = await client.campaigns.list();  // ✓ Still works
+const contacts = await client.contacts.list();    // ✓ Still works
+```
+
+### Statistics
+- **Operations**: 232 (100% coverage, up from 72)
+- **Services**: 30 service classes
+- **Models**: 494 TypeScript definitions
+- **Lines of Code**: ~50,000+ generated
+- **Coverage Increase**: +69 percentage points
+
 ## [1.1.0] - 2024-10-08
 
 ### Added
