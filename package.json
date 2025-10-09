@@ -17,7 +17,7 @@
     "lint": "eslint src --ext .ts",
     "clean": "rm -rf dist",
     "prepublishOnly": "npm run clean && npm run build && npm test",
-    "generate": "npx openapi-typescript-codegen --input https://api.cakemail.dev/openapi.json --output ./src/generated --client axios --useOptions --useUnionTypes",
+    "generate": "npx openapi-typescript-codegen --input ./openapi.json --output ./src/generated --client axios --useOptions --useUnionTypes",
     "generate:types": "npx openapi-typescript https://api.cakemail.dev/openapi.json --output ./src/types/generated.ts"
   },
   "dependencies": {

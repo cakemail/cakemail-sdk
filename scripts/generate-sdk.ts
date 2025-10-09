@@ -14,7 +14,7 @@ async function main() {
     console.log('🚀 Generating Cakemail SDK from OpenAPI spec...\n');
 
     await generate({
-      input: 'https://api.cakemail.dev/openapi.json',
+      input: '../openapi.json',
       output: path.join(__dirname, '../src/generated'),
       httpClient: 'axios',
       useOptions: true,
