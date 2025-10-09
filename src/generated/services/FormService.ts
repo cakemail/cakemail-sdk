@@ -2,27 +2,20 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { Body_submitForm } from '../models/Body_submitForm';
-import type { CreateEnhancedForm } from '../models/CreateEnhancedForm';
 import type { CreateForm } from '../models/CreateForm';
+import type { CreateFormResponse } from '../models/CreateFormResponse';
 import type { DeleteFormResponse } from '../models/DeleteFormResponse';
-import type { DisableFormResponse } from '../models/DisableFormResponse';
-import type { EnableFormResponse } from '../models/EnableFormResponse';
-import type { PatchEnhancedForm } from '../models/PatchEnhancedForm';
+import type { FormResponse } from '../models/FormResponse';
+import type { FormsResponse } from '../models/FormsResponse';
 import type { PatchForm } from '../models/PatchForm';
-import type { RenderFormResponse } from '../models/RenderFormResponse';
-import type { SubmitFormResponse } from '../models/SubmitFormResponse';
-import type { UnifiedCreateFormResponse } from '../models/UnifiedCreateFormResponse';
-import type { UnifiedFormResponse } from '../models/UnifiedFormResponse';
-import type { UnifiedFormsResponse } from '../models/UnifiedFormsResponse';
-import type { UnifiedPatchFormResponse } from '../models/UnifiedPatchFormResponse';
+import type { PatchFormResponse } from '../models/PatchFormResponse';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import { OpenAPI } from '../core/OpenAPI';
 import { request as __request } from '../core/request';
 export class FormService {
     /**
      * Show all forms
-     * @returns UnifiedFormsResponse Successful Response
+     * @returns FormsResponse Successful Response
      * @throws ApiError
      */
     public static listForms({
@@ -31,7 +24,6 @@ export class FormService {
         perPage = 50,
         withCount = false,
         sort,
-        filter,
     }: {
         /**
          * Optional Account ID to be used for the request
@@ -53,24 +45,9 @@ export class FormService {
          * - `last_updated_on`
          * - `list_id`
          * - `status`
-         * - `enabled`
-         * - `updated_on`
-         * - `published_on`
-         * - `branding`
          */
         sort?: string,
-        /**
-         * Valid Terms:
-         * - `name`
-         *
-         * Valid Operators:
-         * - `==`
-         *
-         * Query separator:
-         * - `;`
-         */
-        filter?: string,
-    }): CancelablePromise<UnifiedFormsResponse> {
+    }): CancelablePromise<FormsResponse> {
         return __request(OpenAPI, {
             method: 'GET',
             url: '/forms',
@@ -80,7 +57,6 @@ export class FormService {
                 'per_page': perPage,
                 'with_count': withCount,
                 'sort': sort,
-                'filter': filter,
             },
             errors: {
                 400: `Bad Request`,
@@ -90,19 +66,19 @@ export class FormService {
     }
     /**
      * Create a form
-     * @returns UnifiedCreateFormResponse Successful Response
+     * @returns CreateFormResponse Successful Response
      * @throws ApiError
      */
     public static createForm({
         requestBody,
         accountId,
     }: {
-        requestBody: (CreateForm | CreateEnhancedForm),
+        requestBody: CreateForm,
         /**
          * Optional Account ID to be used for the request
          */
         accountId?: number,
-    }): CancelablePromise<UnifiedCreateFormResponse> {
+    }): CancelablePromise<CreateFormResponse> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/forms',
@@ -119,7 +95,7 @@ export class FormService {
     }
     /**
      * Show a form details
-     * @returns UnifiedFormResponse Successful Response
+     * @returns FormResponse Successful Response
      * @throws ApiError
      */
     public static getForm({
@@ -131,7 +107,7 @@ export class FormService {
          * Optional Account ID to be used for the request
          */
         accountId?: number,
-    }): CancelablePromise<UnifiedFormResponse> {
+    }): CancelablePromise<FormResponse> {
         return __request(OpenAPI, {
             method: 'GET',
             url: '/forms/{form_id}',
@@ -179,7 +155,7 @@ export class FormService {
     }
     /**
      * Update a form
-     * @returns UnifiedPatchFormResponse Successful Response
+     * @returns PatchFormResponse Successful Response
      * @throws ApiError
      */
     public static patchForm({
@@ -188,12 +164,12 @@ export class FormService {
         accountId,
     }: {
         formId: string,
-        requestBody: (PatchForm | PatchEnhancedForm),
+        requestBody: PatchForm,
         /**
          * Optional Account ID to be used for the request
          */
         accountId?: number,
-    }): CancelablePromise<UnifiedPatchFormResponse> {
+    }): CancelablePromise<PatchFormResponse> {
         return __request(OpenAPI, {
             method: 'PATCH',
             url: '/forms/{form_id}',
@@ -205,159 +181,6 @@ export class FormService {
             },
             body: requestBody,
             mediaType: 'application/json',
-            errors: {
-                400: `Bad Request`,
-                422: `Validation Error`,
-            },
-        });
-    }
-    /**
-     * Publish a form
-     * @returns UnifiedFormResponse Successful Response
-     * @throws ApiError
-     */
-    public static publishForm({
-        formId,
-        accountId,
-    }: {
-        formId: string,
-        /**
-         * Optional Account ID to be used for the request
-         */
-        accountId?: number,
-    }): CancelablePromise<UnifiedFormResponse> {
-        return __request(OpenAPI, {
-            method: 'POST',
-            url: '/forms/{form_id}/publish',
-            path: {
-                'form_id': formId,
-            },
-            query: {
-                'account_id': accountId,
-            },
-            errors: {
-                400: `Bad Request`,
-                422: `Validation Error`,
-            },
-        });
-    }
-    /**
-     * Render a form
-     * @returns RenderFormResponse Successful Response
-     * @throws ApiError
-     */
-    public static renderForm({
-        formId,
-        published = false,
-        accountId,
-    }: {
-        formId: string,
-        /**
-         * Render the published content of the form
-         */
-        published?: boolean,
-        /**
-         * Optional Account ID to be used for the request
-         */
-        accountId?: number,
-    }): CancelablePromise<RenderFormResponse> {
-        return __request(OpenAPI, {
-            method: 'GET',
-            url: '/forms/{form_id}/render',
-            path: {
-                'form_id': formId,
-            },
-            query: {
-                'published': published,
-                'account_id': accountId,
-            },
-            errors: {
-                400: `Bad Request`,
-                422: `Validation Error`,
-            },
-        });
-    }
-    /**
-     * Submit a form
-     * @returns SubmitFormResponse Successful Response
-     * @throws ApiError
-     */
-    public static submitForm({
-        token,
-        formData,
-    }: {
-        token: string,
-        formData: Body_submitForm,
-    }): CancelablePromise<SubmitFormResponse> {
-        return __request(OpenAPI, {
-            method: 'POST',
-            url: '/form_submission/{token}',
-            path: {
-                'token': token,
-            },
-            formData: formData,
-            mediaType: 'application/x-www-form-urlencoded',
-            errors: {
-                302: `Redirect to the form's redirect URL, if present`,
-                400: `Bad Request`,
-                422: `Validation Error`,
-            },
-        });
-    }
-    /**
-     * Disable a form
-     * @returns DisableFormResponse Successful Response
-     * @throws ApiError
-     */
-    public static disableForm({
-        formId,
-        accountId,
-    }: {
-        formId: string,
-        /**
-         * Optional Account ID to be used for the request
-         */
-        accountId?: number,
-    }): CancelablePromise<DisableFormResponse> {
-        return __request(OpenAPI, {
-            method: 'POST',
-            url: '/forms/{form_id}/disable',
-            path: {
-                'form_id': formId,
-            },
-            query: {
-                'account_id': accountId,
-            },
-            errors: {
-                400: `Bad Request`,
-                422: `Validation Error`,
-            },
-        });
-    }
-    /**
-     * Enable a form
-     * @returns EnableFormResponse Successful Response
-     * @throws ApiError
-     */
-    public static enableForm({
-        formId,
-        accountId,
-    }: {
-        formId: string,
-        /**
-         * Optional Account ID to be used for the request
-         */
-        accountId?: number,
-    }): CancelablePromise<EnableFormResponse> {
-        return __request(OpenAPI, {
-            method: 'POST',
-            url: '/forms/{form_id}/enable',
-            path: {
-                'form_id': formId,
-            },
-            query: {
-                'account_id': accountId,
-            },
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,

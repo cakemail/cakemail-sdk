@@ -269,7 +269,6 @@ export class ListService {
         });
     }
     /**
-     * @deprecated
      * Enable a subscription form endpoint
      * @returns EnableSubscriptionFormEndpointResponse Successful Response
      * @throws ApiError
@@ -303,7 +302,6 @@ export class ListService {
         });
     }
     /**
-     * @deprecated
      * Disable a subscription form endpoint
      * @returns DisableSubscriptionFormEndpointResponse Successful Response
      * @throws ApiError
@@ -337,7 +335,6 @@ export class ListService {
         });
     }
     /**
-     * @deprecated
      * List subscription form endpoints
      * @returns ListSubscriptionFormEndpointResponse Successful Response
      * @throws ApiError
@@ -380,7 +377,6 @@ export class ListService {
         });
     }
     /**
-     * @deprecated
      * Create a subscription form endpoint
      * @returns CreateSubscriptionFormEndpointResponse Successful Response
      * @throws ApiError
@@ -415,7 +411,6 @@ export class ListService {
         });
     }
     /**
-     * @deprecated
      * Show a subscription form endpoint
      * @returns ShowSubscriptionFormEndpointResponse Successful Response
      * @throws ApiError
@@ -449,7 +444,6 @@ export class ListService {
         });
     }
     /**
-     * @deprecated
      * Delete a subscription form endpoint
      * @returns DeleteSubscriptionFormEndpointResponse Successful Response
      * @throws ApiError
@@ -483,7 +477,6 @@ export class ListService {
         });
     }
     /**
-     * @deprecated
      * Patch a subscription form endpoint
      * @returns PatchSubscriptionFormEndpointResponse Successful Response
      * @throws ApiError

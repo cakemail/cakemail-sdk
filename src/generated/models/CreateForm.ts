@@ -14,6 +14,5 @@ export type CreateForm = {
     list_id: number;
     language: Languages;
     double_opt_in?: boolean;
-    type?: string;
 };
 

@@ -2,7 +2,8 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-/**
- * An enumeration.
- */
-export type FormBranding = 'smart' | 'basic';
+import type { FormFullResponse } from './FormFullResponse';
+export type FormResponse = {
+    data: FormFullResponse;
+};
+

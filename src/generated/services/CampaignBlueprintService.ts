@@ -31,7 +31,6 @@ export class CampaignBlueprintService {
         /**
          * Valid Terms:
          * - `tag`
-         * - `not_tag`
          * - `name`
          * - `is_owner`
          * - `is_not_owner`

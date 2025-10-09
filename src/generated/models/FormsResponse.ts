@@ -2,9 +2,10 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { EnhancedFormResponse } from './EnhancedFormResponse';
 import type { FormFullResponse } from './FormFullResponse';
-export type UnifiedFormResponse = {
-    data: (FormFullResponse | EnhancedFormResponse);
+import type { Pagination } from './Pagination';
+export type FormsResponse = {
+    pagination: Pagination;
+    data: Array<FormFullResponse>;
 };
 

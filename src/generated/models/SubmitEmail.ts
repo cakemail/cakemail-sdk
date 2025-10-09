@@ -32,9 +32,5 @@ export type SubmitEmail = {
      */
     additional_headers?: Array<AdditionalEmailHeader>;
     attachment?: (Attachment | Array<Attachment>);
-    /**
-     * If set to true, the email will not be added to the list management system. This is only available to accounts with dedicated IPs.
-     */
-    without_list_management?: boolean;
 };
 
