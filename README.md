@@ -5,13 +5,13 @@ TypeScript SDK for the Cakemail API.
 ## Installation
 
 ```bash
-npm install @cakemail/sdk
+npm install cakemail-sdk
 ```
 
 ## Quick Start
 
 ```typescript
-import { CakemailClient } from '@cakemail/sdk';
+import { CakemailClient } from 'cakemail-sdk';
 
 // Initialize the client
 const client = new CakemailClient({
@@ -274,7 +274,7 @@ import {
   CakemailAuthError,
   CakemailNetworkError,
   CakemailValidationError,
-} from '@cakemail/sdk';
+} from 'cakemail-sdk';
 
 try {
   const contact = await client.contacts.get(999);
@@ -358,7 +358,7 @@ import {
   UpdateContactRequest,
   ContactStatus,
   CampaignStatus,
-} from '@cakemail/sdk';
+} from 'cakemail-sdk';
 
 const contact: Contact = await client.contacts.get(123);
 
@@ -395,8 +395,13 @@ npm run lint
 
 MIT
 
+## Related Projects
+
+- [Cakemail CLI](https://github.com/cakemail/cakemail-cli) - Command-line interface for Cakemail
+- [Cakemail n8n Node](https://github.com/cakemail/cakemail-n8n-nodes) - n8n workflow automation integration
+
 ## Support
 
 For issues and questions:
-- GitHub Issues: https://github.com/cakemail/cakemail-n8n-nodes/issues
+- GitHub Issues: https://github.com/cakemail/cakemail-sdk/issues
 - Documentation: https://docs.cakemail.com
