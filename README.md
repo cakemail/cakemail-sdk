@@ -5,13 +5,13 @@ TypeScript SDK for the Cakemail API.
 ## Installation
 
 ```bash
-npm install cakemail-sdk
+npm install @cakemail-org/cakemail-sdk
 ```
 
 ## Quick Start
 
 ```typescript
-import { CakemailClient } from 'cakemail-sdk';
+import { CakemailClient } from '@cakemail-org/cakemail-sdk';
 
 // Initialize the client
 const client = new CakemailClient({
@@ -274,7 +274,7 @@ import {
   CakemailAuthError,
   CakemailNetworkError,
   CakemailValidationError,
-} from 'cakemail-sdk';
+} from '@cakemail-org/cakemail-sdk';
 
 try {
   const contact = await client.contacts.get(999);
@@ -358,7 +358,7 @@ import {
   UpdateContactRequest,
   ContactStatus,
   CampaignStatus,
-} from 'cakemail-sdk';
+} from '@cakemail-org/cakemail-sdk';
 
 const contact: Contact = await client.contacts.get(123);
 
@@ -368,6 +368,38 @@ const createRequest: CreateContactRequest = {
   status: ContactStatus.Active,
 };
 ```
+
+## Command-Line Interface
+
+For quick testing, automation scripts, and terminal access, the [Cakemail CLI](https://github.com/cakemail/cakemail-cli) is also available:
+
+**Installation:**
+```bash
+# via Homebrew (macOS/Linux)
+brew tap cakemail/cakemail
+brew install cakemail-cli
+
+# via npm
+npm install -g @cakemail-org/cakemail-cli
+
+# via npx (no installation)
+npx @cakemail-org/cakemail-cli --help
+```
+
+**Example usage:**
+```bash
+cakemail campaigns list
+cakemail contacts create --email user@example.com --first-name John
+cakemail campaigns send --id 123
+```
+
+The CLI uses this SDK internally and is ideal for:
+- Quick testing and debugging
+- DevOps automation and CI/CD pipelines
+- Non-developer users (marketers, operations teams)
+- Scripting and batch operations
+
+See the [CLI documentation](https://github.com/cakemail/cakemail-cli) for complete details.
 
 ## Development
 
