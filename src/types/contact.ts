@@ -1,4 +1,4 @@
-import { TimestampFields, ResourceStatus } from './common';
+import { TimestampFields } from './common';
 
 /**
  * Contact resource

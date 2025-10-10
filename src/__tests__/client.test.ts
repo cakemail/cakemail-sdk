@@ -18,6 +18,7 @@ describe('CakemailClient', () => {
 
   describe('constructor', () => {
     it('should initialize with default base URL', () => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const client = new CakemailClient(config);
 
       expect(TokenManager).toHaveBeenCalledWith(
@@ -33,6 +34,7 @@ describe('CakemailClient', () => {
         baseURL: 'https://custom.api.cakemail.com',
       };
 
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const client = new CakemailClient(customConfig);
 
       expect(TokenManager).toHaveBeenCalledWith(
@@ -49,6 +51,7 @@ describe('CakemailClient', () => {
         maxRetries: 5,
       };
 
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const client = new CakemailClient(customConfig);
 
       expect(HttpClient).toHaveBeenCalledWith(

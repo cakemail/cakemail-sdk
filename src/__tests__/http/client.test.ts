@@ -4,7 +4,6 @@ import { HttpClient } from '../../http/client';
 import { TokenManager } from '../../auth/token-manager';
 import {
   CakemailAPIError,
-  CakemailNetworkError,
   CakemailError,
 } from '../../errors';
 

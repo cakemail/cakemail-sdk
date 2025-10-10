@@ -5,7 +5,6 @@ import {
   UpdateCampaignRequest,
   ScheduleCampaignRequest,
   CampaignFilters,
-  CampaignStatistics,
   PaginatedResponse,
   ListQueryParams,
   OperationOptions,

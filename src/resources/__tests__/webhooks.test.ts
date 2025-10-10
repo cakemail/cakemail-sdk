@@ -1,5 +1,6 @@
 import { WebhooksClient } from '../webhooks';
 import { HttpClient } from '../../http/client';
+import * as crypto from 'crypto';
 
 describe('WebhooksClient', () => {
   let mockHttpClient: jest.Mocked<HttpClient>;
@@ -240,7 +241,6 @@ describe('WebhooksClient', () => {
       const payload = '{"event":"Email.Opened","data":{}}';
 
       // Generate a valid signature
-      const crypto = require('crypto');
       const expectedSignature = crypto
         .createHmac('sha256', secret)
         .update(payload)
@@ -265,7 +265,6 @@ describe('WebhooksClient', () => {
       const secret = 'test-secret-key';
       const payload = Buffer.from('{"event":"Email.Opened","data":{}}');
 
-      const crypto = require('crypto');
       const expectedSignature = crypto
         .createHmac('sha256', secret)
         .update(payload)
@@ -297,7 +296,6 @@ describe('WebhooksClient', () => {
       };
       const payload = JSON.stringify(payloadData);
 
-      const crypto = require('crypto');
       const signature = crypto
         .createHmac('sha256', secret)
         .update(payload)
@@ -322,7 +320,6 @@ describe('WebhooksClient', () => {
       const secret = 'test-secret-key';
       const payload = 'not-valid-json';
 
-      const crypto = require('crypto');
       const signature = crypto
         .createHmac('sha256', secret)
         .update(payload)
