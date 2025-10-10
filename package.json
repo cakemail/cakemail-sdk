@@ -1,5 +1,5 @@
 {
-  "name": "cakemail-sdk",
+  "name": "@cakemail-org/cakemail-sdk",
   "version": "2.0.0",
   "description": "TypeScript SDK for Cakemail API with 100% coverage (232 operations)",
   "main": "dist/index.js",
