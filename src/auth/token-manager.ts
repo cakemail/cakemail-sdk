@@ -85,9 +85,11 @@ export class TokenManager {
         password: this.password,
       });
 
+      // Use params directly instead of toString() to preserve proper encoding
+      // URLSearchParams.toString() converts + to space, breaking emails like f+n8n@example.com
       const response = await this.axiosInstance.post<TokenResponse | ChallengeResponse>(
         '/token',
-        params.toString()
+        params
       );
 
       // Check for MFA challenge
@@ -130,9 +132,10 @@ export class TokenManager {
         refresh_token: this.tokenCache.refreshToken,
       });
 
+      // Use params directly to preserve proper encoding
       const response = await this.axiosInstance.post<TokenResponse>(
         '/token',
-        params.toString()
+        params
       );
 
       this.cacheToken(response.data);

@@ -70,6 +70,31 @@ describe('TokenManager', () => {
 
       await expect(manager.authenticate()).rejects.toThrow(CakemailAuthError);
     });
+
+    it('should correctly encode email addresses with + character', async () => {
+      const emailWithPlus = 'test+tag@example.com';
+      const tokenResponse = {
+        access_token: 'access_token_123',
+        refresh_token: 'refresh_token_123',
+        token_type: 'Bearer',
+        expires_in: 3600,
+        scope: 'read write',
+      };
+
+      mock.onPost('/token').reply((config) => {
+        // Verify the request body contains properly encoded email
+        const body = config.data;
+        // URLSearchParams should handle the encoding properly when passed directly
+        expect(body.toString()).toContain('test%2Btag%40example.com'); // + should be %2B, not space
+        return [200, tokenResponse];
+      });
+
+      const manager = new TokenManager(emailWithPlus, password, baseURL);
+      await manager.authenticate();
+
+      const tokenInfo = manager.getTokenInfo();
+      expect(tokenInfo.isValid).toBe(true);
+    });
   });
 
   describe('refreshToken', () => {
