@@ -21,11 +21,15 @@ describe('CakemailClient', () => {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const client = new CakemailClient(config);
 
-      expect(TokenManager).toHaveBeenCalledWith(
-        config.email,
-        config.password,
-        'https://api.cakemail.dev'
-      );
+      expect(TokenManager).toHaveBeenCalledWith({
+        email: config.email,
+        password: config.password,
+        accessToken: undefined,
+        refreshToken: undefined,
+        expiresIn: undefined,
+        scope: undefined,
+        baseURL: 'https://api.cakemail.dev',
+      });
     });
 
     it('should initialize with custom base URL', () => {
@@ -37,11 +41,15 @@ describe('CakemailClient', () => {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const client = new CakemailClient(customConfig);
 
-      expect(TokenManager).toHaveBeenCalledWith(
-        config.email,
-        config.password,
-        'https://custom.api.cakemail.com'
-      );
+      expect(TokenManager).toHaveBeenCalledWith({
+        email: config.email,
+        password: config.password,
+        accessToken: undefined,
+        refreshToken: undefined,
+        expiresIn: undefined,
+        scope: undefined,
+        baseURL: 'https://custom.api.cakemail.com',
+      });
     });
 
     it('should initialize HTTP client with config', () => {

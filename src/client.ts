@@ -52,14 +52,38 @@ import {
  */
 export interface CakemailClientConfig {
   /**
-   * Cakemail account email
+   * Cakemail account email (required if using email/password auth)
    */
-  email: string;
+  email?: string;
 
   /**
-   * Cakemail account password
+   * Cakemail account password (required if using email/password auth)
    */
-  password: string;
+  password?: string;
+
+  /**
+   * Pre-existing access token (alternative to email/password)
+   * Use this if you already have a valid access token from an external OAuth flow
+   */
+  accessToken?: string;
+
+  /**
+   * Pre-existing refresh token (optional, used with accessToken)
+   * If provided, the SDK can automatically refresh expired access tokens
+   */
+  refreshToken?: string;
+
+  /**
+   * Token expiration time in seconds (optional, used with accessToken)
+   * Defaults to 3600 (1 hour) if not provided
+   */
+  expiresIn?: number;
+
+  /**
+   * Token scope (optional, used with accessToken)
+   * Defaults to 'read write' if not provided
+   */
+  scope?: string;
 
   /**
    * API base URL (defaults to https://api.cakemail.dev)
@@ -80,7 +104,7 @@ export interface CakemailClientConfig {
 /**
  * Main Cakemail SDK client
  *
- * @example
+ * @example Email/Password Authentication
  * ```typescript
  * const client = new CakemailClient({
  *   email: 'your-email@example.com',
@@ -92,8 +116,24 @@ export interface CakemailClientConfig {
  *
  * // List contacts
  * const contacts = await client.contacts.list();
+ * ```
  *
- * // Multi-tenant: Access child account data
+ * @example Access Token Authentication
+ * ```typescript
+ * // Use existing access token (e.g., from external OAuth flow)
+ * const client = new CakemailClient({
+ *   accessToken: 'your-access-token',
+ *   refreshToken: 'your-refresh-token', // Optional but recommended
+ *   expiresIn: 3600 // Optional, defaults to 3600
+ * });
+ *
+ * // Use the client normally
+ * const campaigns = await client.campaigns.list();
+ * ```
+ *
+ * @example Multi-tenant Access
+ * ```typescript
+ * // Access child account data
  * const childContacts = await client.contacts.list(
  *   { status: 'active' },
  *   { accountId: 123 }
@@ -224,12 +264,16 @@ export class CakemailClient {
   constructor(config: CakemailClientConfig) {
     const baseURL = config.baseURL || 'https://api.cakemail.dev';
 
-    // Initialize token manager
-    this.tokenManager = new TokenManager(
-      config.email,
-      config.password,
-      baseURL
-    );
+    // Initialize token manager with new config interface
+    this.tokenManager = new TokenManager({
+      email: config.email,
+      password: config.password,
+      accessToken: config.accessToken,
+      refreshToken: config.refreshToken,
+      expiresIn: config.expiresIn,
+      scope: config.scope,
+      baseURL,
+    });
 
     // Configure generated services to use TokenManager
     configureOpenAPI(this.tokenManager, baseURL);

@@ -5,6 +5,39 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2025-10-15
+
+### Added
+- **Access Token Authentication** - Support for direct access token authentication as an alternative to email/password
+  - Pass pre-existing access tokens from external OAuth flows
+  - Optional refresh token support for automatic token renewal
+  - Configurable token expiration and scope
+  - Ideal for web applications, service accounts, and token-based auth systems
+
+### Example Usage
+```typescript
+// Access token authentication
+const client = new CakemailClient({
+  accessToken: 'your-access-token',
+  refreshToken: 'your-refresh-token', // Optional
+  expiresIn: 3600, // Optional
+  scope: 'read write' // Optional
+});
+```
+
+### Use Cases
+- Web applications with browser-based OAuth flows
+- Service accounts with pre-generated tokens
+- Integration with external authentication systems
+- Token-based authentication without storing passwords
+
+## [2.0.1] - 2025-10-14
+
+### Fixed
+- **OAuth Encoding Bug** - Fixed authentication failure for emails containing `+` character
+  - URLs with special characters like `f+n8n@example.com` now authenticate correctly
+  - Changed URLSearchParams handling to preserve proper encoding
+
 ## [2.0.0] - 2025-10-09
 
 ### 🎉 Major Release: 100% API Coverage

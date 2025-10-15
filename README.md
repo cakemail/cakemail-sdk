@@ -43,7 +43,7 @@ console.log('Contacts:', contacts.data);
 
 ## Configuration
 
-### Basic Configuration
+### Email/Password Authentication
 
 ```typescript
 const client = new CakemailClient({
@@ -51,6 +51,27 @@ const client = new CakemailClient({
   password: 'your-password',
 });
 ```
+
+### Access Token Authentication
+
+If you already have an access token from an external OAuth flow, you can use it directly:
+
+```typescript
+const client = new CakemailClient({
+  accessToken: 'your-access-token',
+  refreshToken: 'your-refresh-token', // Optional but recommended
+  expiresIn: 3600, // Optional: Token expiration in seconds (default: 3600)
+  scope: 'read write', // Optional: Token scope (default: 'read write')
+});
+```
+
+**Use cases for access token authentication:**
+- Web applications with browser-based OAuth flows
+- Service accounts with pre-generated tokens
+- Integration with external authentication systems
+- Token-based authentication without storing passwords
+
+**Note:** If a `refreshToken` is provided, the SDK will automatically refresh expired access tokens. Without a refresh token, you'll need to provide a new access token when the current one expires.
 
 ### Advanced Configuration
 

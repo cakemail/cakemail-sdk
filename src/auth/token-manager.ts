@@ -31,17 +31,94 @@ interface ChallengeResponse {
 }
 
 /**
+ * Token Manager configuration options
+ */
+export interface TokenManagerConfig {
+  /**
+   * Cakemail account email (required if using email/password auth)
+   */
+  email?: string;
+
+  /**
+   * Cakemail account password (required if using email/password auth)
+   */
+  password?: string;
+
+  /**
+   * Pre-existing access token (alternative to email/password)
+   */
+  accessToken?: string;
+
+  /**
+   * Pre-existing refresh token (optional, used with accessToken)
+   */
+  refreshToken?: string;
+
+  /**
+   * Token expiration time in seconds (optional, used with accessToken)
+   * Defaults to 3600 (1 hour) if not provided
+   */
+  expiresIn?: number;
+
+  /**
+   * Token scope (optional, used with accessToken)
+   * Defaults to 'read write' if not provided
+   */
+  scope?: string;
+
+  /**
+   * API base URL
+   */
+  baseURL?: string;
+}
+
+/**
  * Manages OAuth 2.0 token lifecycle
  */
 export class TokenManager {
   private tokenCache: TokenCache | null = null;
   private axiosInstance: AxiosInstance;
+  private email?: string;
+  private password?: string;
+  private baseURL: string;
+  private useDirectToken: boolean;
 
-  constructor(
-    private email: string,
-    private password: string,
-    private baseURL: string = 'https://api.cakemail.dev'
-  ) {
+  constructor(config: TokenManagerConfig) {
+    this.baseURL = config.baseURL || 'https://api.cakemail.dev';
+    this.email = config.email;
+    this.password = config.password;
+
+    // Validate configuration
+    const hasEmailPassword = config.email && config.password;
+    const hasAccessToken = config.accessToken;
+
+    if (!hasEmailPassword && !hasAccessToken) {
+      throw new CakemailAuthError(
+        'Either email/password or accessToken must be provided'
+      );
+    }
+
+    if (hasEmailPassword && hasAccessToken) {
+      throw new CakemailAuthError(
+        'Cannot provide both email/password and accessToken. Choose one authentication method.'
+      );
+    }
+
+    this.useDirectToken = !!hasAccessToken;
+
+    // If access token provided, cache it immediately
+    if (config.accessToken) {
+      const expiresIn = config.expiresIn || 3600; // Default 1 hour
+      const expiresAt = Date.now() + expiresIn * 1000;
+
+      this.tokenCache = {
+        accessToken: config.accessToken,
+        refreshToken: config.refreshToken || '',
+        expiresAt,
+        scope: config.scope || 'read write',
+      };
+    }
+
     this.axiosInstance = axios.create({
       baseURL: this.baseURL,
       headers: {
@@ -78,6 +155,19 @@ export class TokenManager {
    * Authenticate using email and password
    */
   async authenticate(): Promise<void> {
+    // If using direct token, no authentication needed
+    if (this.useDirectToken) {
+      throw new CakemailAuthError(
+        'Cannot authenticate with direct token. Token must be refreshed or a new token provided.'
+      );
+    }
+
+    if (!this.email || !this.password) {
+      throw new CakemailAuthError(
+        'Email and password are required for authentication'
+      );
+    }
+
     try {
       const params = new URLSearchParams({
         grant_type: 'password',
