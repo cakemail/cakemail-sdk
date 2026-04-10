@@ -5,7 +5,13 @@
 import type { CampaignLinkStatsResponse } from './CampaignLinkStatsResponse';
 import type { Pagination } from './Pagination';
 export type CampaignLinksStatsResponse = {
+    /**
+     * Pagination details
+     */
     pagination: Pagination;
+    /**
+     * Link click statistics
+     */
     data: Array<CampaignLinkStatsResponse>;
 };
 

@@ -33,6 +33,7 @@ export class DomainService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -63,6 +64,7 @@ export class DomainService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -89,6 +91,7 @@ export class DomainService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

@@ -4,6 +4,9 @@
 /* eslint-disable */
 import type { LinkInfoFullResponse } from './LinkInfoFullResponse';
 export type LinkInfoResponse = {
+    /**
+     * Link info details
+     */
     data: LinkInfoFullResponse;
 };
 

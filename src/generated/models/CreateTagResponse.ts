@@ -4,9 +4,21 @@
 /* eslint-disable */
 import type { TagFullResponse } from './TagFullResponse';
 export type CreateTagResponse = {
+    /**
+     * Tag value
+     */
     tag: string;
+    /**
+     * Object type
+     */
     object?: string;
+    /**
+     * Whether the tag was created
+     */
     created?: boolean;
+    /**
+     * Created tag details
+     */
     data?: TagFullResponse;
 };
 

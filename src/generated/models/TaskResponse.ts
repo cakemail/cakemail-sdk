@@ -4,6 +4,9 @@
 /* eslint-disable */
 import type { TaskFullResponse } from './TaskFullResponse';
 export type TaskResponse = {
+    /**
+     * Task details
+     */
     data: TaskFullResponse;
 };
 

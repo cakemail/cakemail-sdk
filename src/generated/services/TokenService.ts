@@ -39,6 +39,7 @@ export class TokenService {
                 401: `Unauthorized`,
                 403: `Forbidden`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -101,6 +102,7 @@ export class TokenService {
                 401: `Unauthorized`,
                 403: `Forbidden`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -138,6 +140,7 @@ export class TokenService {
                 401: `Unauthorized`,
                 403: `Forbidden`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

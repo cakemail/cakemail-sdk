@@ -26,6 +26,8 @@ import { request as __request } from '../core/request';
 export class CampaignService {
     /**
      * Show all campaigns
+     * List all campaigns in the account. Results can be filtered by name,
+     * status, and type, and sorted by name, creation date, or scheduled date.
      * @returns CampaignsResponse Successful Response
      * @throws ApiError
      */
@@ -88,11 +90,15 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Create a campaign
+     * Create a new campaign in draft status. Requires a name, audience (list
+     * and optional segment), and content. The campaign must be scheduled
+     * separately after creation.
      * @returns CreateCampaignResponse Successful Response
      * @throws ApiError
      */
@@ -117,11 +123,14 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show a campaign details
+     * Retrieve the full details of a campaign, including its content,
+     * audience, tracking settings, sender, scheduling, and status.
      * @returns CampaignResponse Successful Response
      * @throws ApiError
      */
@@ -150,11 +159,14 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Delete a campaign
+     * Delete a campaign. Only campaigns in draft status can be deleted. To
+     * remove a delivered or scheduled campaign, archive it instead.
      * @returns DeleteCampaignResponse Successful Response
      * @throws ApiError
      */
@@ -180,11 +192,15 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Update a campaign
+     * Update a campaign's name, content, or tracking settings. All fields are
+     * optional — only provided fields are updated. The campaign must be in
+     * draft status to update its content.
      * @returns PatchCampaignResponse Successful Response
      * @throws ApiError
      */
@@ -214,11 +230,14 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Render a campaign
+     * Render a campaign's HTML and text content with merge tags replaced.
+     * Returns the final content as it would appear to a recipient.
      * @returns RenderCampaignResponse Successful Response
      * @throws ApiError
      */
@@ -244,11 +263,15 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Send a test email
+     * Send a test email for a campaign to one or more email addresses.
+     * The test email renders the campaign content exactly as recipients
+     * would see it, including merge tags and tracking links.
      * @returns SendTestEmailResponse Successful Response
      * @throws ApiError
      */
@@ -278,11 +301,15 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Schedule a campaign
+     * Schedule a campaign for delivery. Optionally specify a date and time
+     * to send. If no date is provided, the campaign is sent immediately.
+     * The account must have a verified mailing address before scheduling.
      * @returns ScheduleCampaignResponse Successful Response
      * @throws ApiError
      */
@@ -312,11 +339,14 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Unschedule a campaign
+     * Remove a campaign from the delivery schedule, returning it to draft
+     * status. Only works for campaigns that have not yet started delivering.
      * @returns ScheduleCampaignResponse Successful Response
      * @throws ApiError
      */
@@ -342,11 +372,13 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Reschedule a campaign
+     * Change the scheduled delivery date of an already-scheduled campaign.
      * @returns ScheduleCampaignResponse Successful Response
      * @throws ApiError
      */
@@ -376,11 +408,14 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Suspend a campaign
+     * Pause a campaign that is currently delivering. Delivery stops and can
+     * be resumed later with the resume endpoint.
      * @returns SuspendCampaignResponse Successful Response
      * @throws ApiError
      */
@@ -406,11 +441,13 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Resume a campaign
+     * Resume delivery of a previously suspended campaign.
      * @returns ResumeCampaignResponse Successful Response
      * @throws ApiError
      */
@@ -436,11 +473,14 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Cancel a campaign
+     * Cancel a campaign that is scheduled or currently delivering. Unlike
+     * suspend, a canceled campaign cannot be resumed.
      * @returns CancelCampaignResponse Successful Response
      * @throws ApiError
      */
@@ -466,6 +506,7 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -497,11 +538,13 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Unarchive a campaign
+     * Restore a previously archived campaign back to the active campaign list.
      * @returns ArchiveCampaignResponse Successful Response
      * @throws ApiError
      */
@@ -527,11 +570,14 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show all campaign revisions
+     * List all saved revisions of a campaign's content. Each revision
+     * captures a snapshot of the campaign at a point in time.
      * @returns CampaignRevisionsResponse Successful Response
      * @throws ApiError
      */
@@ -569,11 +615,13 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show a campaign links
+     * List all tracked links in a campaign.
      * @returns LinksResponse Successful Response
      * @throws ApiError
      */
@@ -611,6 +659,7 @@ export class CampaignService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

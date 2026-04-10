@@ -3,7 +3,13 @@
 /* tslint:disable */
 /* eslint-disable */
 export type RequestedByUser = {
+    /**
+     * Email of the user who requested the task
+     */
     email: string;
+    /**
+     * User id
+     */
     id: number;
 };
 

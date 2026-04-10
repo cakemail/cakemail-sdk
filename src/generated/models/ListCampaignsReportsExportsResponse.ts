@@ -5,7 +5,13 @@
 import type { CampaignsReportsExportResponse } from './CampaignsReportsExportResponse';
 import type { Pagination } from './Pagination';
 export type ListCampaignsReportsExportsResponse = {
+    /**
+     * Pagination details
+     */
     pagination: Pagination;
+    /**
+     * List of campaign report exports
+     */
     data: Array<CampaignsReportsExportResponse>;
 };
 

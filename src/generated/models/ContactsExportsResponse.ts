@@ -5,7 +5,13 @@
 import type { ContactsExportFullResponse } from './ContactsExportFullResponse';
 import type { Pagination } from './Pagination';
 export type ContactsExportsResponse = {
+    /**
+     * Pagination metadata
+     */
     pagination: Pagination;
+    /**
+     * List of contact exports
+     */
     data: Array<ContactsExportFullResponse>;
 };
 

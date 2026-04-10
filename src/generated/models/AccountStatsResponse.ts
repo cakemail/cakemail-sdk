@@ -4,6 +4,9 @@
 /* eslint-disable */
 import type { AccountStatResponse } from './AccountStatResponse';
 export type AccountStatsResponse = {
+    /**
+     * Account statistics
+     */
     data: AccountStatResponse;
 };
 

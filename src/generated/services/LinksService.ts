@@ -9,6 +9,7 @@ import { request as __request } from '../core/request';
 export class LinksService {
     /**
      * Show a link information
+     * Retrieve the details of a tracked link.
      * @returns LinkInfoResponse Successful Response
      * @throws ApiError
      */
@@ -34,6 +35,7 @@ export class LinksService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

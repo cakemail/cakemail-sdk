@@ -3,6 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type CustomAttributesDataResponse = {
+    /**
+     * Attribute name
+     */
     name: string;
     value: string;
 };

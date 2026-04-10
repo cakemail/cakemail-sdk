@@ -3,6 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type RecoveryCodesResponse = {
+    /**
+     * List of recovery codes
+     */
     data: Array<string>;
 };
 

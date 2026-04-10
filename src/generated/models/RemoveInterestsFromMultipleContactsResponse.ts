@@ -3,7 +3,13 @@
 /* tslint:disable */
 /* eslint-disable */
 export type RemoveInterestsFromMultipleContactsResponse = {
+    /**
+     * Object type
+     */
     object?: string;
+    /**
+     * Whether interests were removed
+     */
     removed?: boolean;
 };
 

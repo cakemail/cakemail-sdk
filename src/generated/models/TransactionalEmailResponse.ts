@@ -3,6 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type TransactionalEmailResponse = {
+    /**
+     * ID of the sent transactional email
+     */
     id: number;
 };
 

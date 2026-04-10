@@ -5,4 +5,4 @@
 /**
  * An enumeration.
  */
-export type Scope = 'user' | 'admin' | 'internal' | 'auth';
+export type Scope = 'user' | 'admin' | 'internal' | 'auth' | 'email_api';

@@ -3,6 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type GetMFAPortalResponse = {
+    /**
+     * MFA portal URL
+     */
     url: string;
 };
 

@@ -4,7 +4,13 @@
 /* eslint-disable */
 import type { PasswordStrengthRequirement } from './PasswordStrengthRequirement';
 export type ChangePassword = {
+    /**
+     * Current password (required unless caller has admin override)
+     */
     current?: string;
+    /**
+     * New password (minimum 8 characters)
+     */
     new: string;
     password_strength_requirement?: PasswordStrengthRequirement;
 };

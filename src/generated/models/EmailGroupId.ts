@@ -3,7 +3,13 @@
 /* tslint:disable */
 /* eslint-disable */
 export type EmailGroupId = {
+    /**
+     * Email group id
+     */
     id: number;
+    /**
+     * Email group description
+     */
     description?: string;
 };
 

@@ -3,6 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type ResendVerificationEmail = {
+    /**
+     * Email address to resend the verification to
+     */
     email: string;
 };
 

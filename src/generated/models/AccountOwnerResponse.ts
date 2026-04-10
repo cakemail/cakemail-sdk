@@ -3,6 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type AccountOwnerResponse = {
+    /**
+     * ID of the user who owns this account, null if no owner is set
+     */
     user_id?: string;
 };
 

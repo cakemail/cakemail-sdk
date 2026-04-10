@@ -5,7 +5,13 @@
 import type { LinkFullResponse } from './LinkFullResponse';
 import type { Pagination } from './Pagination';
 export type LinksResponse = {
+    /**
+     * Pagination metadata
+     */
     pagination: Pagination;
+    /**
+     * List of links
+     */
     data: Array<LinkFullResponse>;
 };
 

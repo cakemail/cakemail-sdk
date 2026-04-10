@@ -35,6 +35,9 @@ import { request as __request } from '../core/request';
 export class ContactService {
     /**
      * Add interest(s) to contact(s)
+     * Add interests to multiple contacts at once. Contacts can be specified
+     * by ID list or by a filter query. Interests are used for preference-based
+     * segmentation.
      * @returns AddInterestsToMultipleContactsResponse Successful Response
      * @throws ApiError
      */
@@ -64,11 +67,15 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show contacts of a list
+     * List all contacts in a list with pagination. Supports filtering by
+     * contact attributes using SQL-like queries, FIQL, or JSON query format.
+     * Results can be sorted by email, status, or subscription date.
      * @returns ContactsResponse Successful Response
      * @throws ApiError
      */
@@ -157,11 +164,15 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Add a contact
+     * Add a single contact to a list. Optionally trigger a double opt-in
+     * confirmation email. If the contact already exists and is unsubscribed,
+     * set `resubscribe` to true to re-activate them.
      * @returns CreateContactResponse Successful Response
      * @throws ApiError
      */
@@ -197,11 +208,14 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show contacts of a segment
+     * List contacts matching a segment's filter criteria. The segment's query
+     * is combined with any additional filters provided in the request.
      * @returns ContactsResponse Successful Response
      * @throws ApiError
      */
@@ -293,11 +307,14 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Tags multiple contacts
+     * Add tags to multiple contacts at once. Contacts can be specified by
+     * ID list or by a filter query.
      * @returns TagMultipleContactsResponse Successful Response
      * @throws ApiError
      */
@@ -327,11 +344,14 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Untags multiple contacts
+     * Remove tags from multiple contacts at once. Contacts can be specified
+     * by ID list or by a filter query.
      * @returns UntagMultipleContactsResponse Successful Response
      * @throws ApiError
      */
@@ -361,11 +381,14 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show a contact details
+     * Retrieve the full details of a contact, including email, subscription
+     * status, custom attributes, tags, and interests.
      * @returns ContactResponse Successful Response
      * @throws ApiError
      */
@@ -394,11 +417,13 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Delete a contact
+     * Delete a contact from a list. The contact's data is permanently removed.
      * @returns DeleteContactResponse Successful Response
      * @throws ApiError
      */
@@ -427,11 +452,15 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Update a contact
+     * Update a contact's email, custom attributes, tags, or interests. All
+     * fields are optional — only provided fields are updated. Tags and
+     * interests are replaced with the provided values.
      * @returns PatchContactResponse Successful Response
      * @throws ApiError
      */
@@ -464,6 +493,7 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -502,11 +532,14 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Unsubscribe a contact from a list
+     * Unsubscribe a contact from a list. The contact remains in the list
+     * but will no longer receive campaigns.
      * @returns UnsubscribeContactResponse Successful Response
      * @throws ApiError
      */
@@ -535,12 +568,14 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * @deprecated
      * Tags a contact
+     * Add tags to a single contact. Deprecated — use the bulk tag endpoint instead.
      * @returns TagContactResponse Successful Response
      * @throws ApiError
      */
@@ -573,12 +608,14 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * @deprecated
      * Untags a contact
+     * Remove tags from a single contact. Deprecated — use the bulk untag endpoint instead.
      * @returns UntagContactResponse Successful Response
      * @throws ApiError
      */
@@ -611,11 +648,14 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Remove interest(s) from contact(s)
+     * Remove interests from multiple contacts at once. Contacts can be
+     * specified by ID list or by a filter query.
      * @returns RemoveInterestsFromMultipleContactsResponse Successful Response
      * @throws ApiError
      */
@@ -645,6 +685,7 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -713,6 +754,7 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -775,6 +817,7 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -809,6 +852,7 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -843,6 +887,7 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -877,6 +922,7 @@ export class ContactService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

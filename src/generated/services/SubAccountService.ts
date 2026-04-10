@@ -22,6 +22,7 @@ import { request as __request } from '../core/request';
 export class SubAccountService {
     /**
      * Show all sub-accounts
+     * List all sub-accounts under the authenticated partner or organization account.
      * @returns AccountsResponse Successful Response
      * @throws ApiError
      */
@@ -78,11 +79,13 @@ export class SubAccountService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Create a sub-account
+     * Create a new sub-account under the authenticated partner or organization account.
      * @returns CreateAccountResponse Successful Response
      * @throws ApiError
      */
@@ -107,11 +110,13 @@ export class SubAccountService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show sub-account details
+     * Retrieve the full details of a sub-account.
      * @returns AccountResponse Successful Response
      * @throws ApiError
      */
@@ -129,11 +134,13 @@ export class SubAccountService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Delete a sub-account
+     * Delete a sub-account. This action is permanent.
      * @returns DeleteAccountResponse Successful Response
      * @throws ApiError
      */
@@ -151,11 +158,13 @@ export class SubAccountService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Update a sub-account
+     * Update a sub-account's settings, including name, address, usage limits, and feature flags.
      * @returns PatchAccountResponse Successful Response
      * @throws ApiError
      */
@@ -177,11 +186,13 @@ export class SubAccountService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Suspend a sub-account
+     * Suspend a sub-account, preventing its users from logging in or sending emails.
      * @returns SuspendAccountResponse Successful Response
      * @throws ApiError
      */
@@ -199,11 +210,13 @@ export class SubAccountService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Unsuspend a sub-account
+     * Restore a suspended sub-account, allowing its users to log in and send emails again.
      * @returns UnsuspendAccountResponse Successful Response
      * @throws ApiError
      */
@@ -221,11 +234,13 @@ export class SubAccountService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Confirm sub-account creation
+     * Confirm a pending sub-account using the confirmation token from the verification email.
      * @returns ConfirmAccountResponse Successful Response
      * @throws ApiError
      */
@@ -247,11 +262,13 @@ export class SubAccountService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Resend the account verification email
+     * Resend the verification email for a pending sub-account.
      * @returns ResendAccountVerificationEmailResponse Successful Response
      * @throws ApiError
      */
@@ -268,11 +285,13 @@ export class SubAccountService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Convert an account to an Organization
+     * Convert a sub-account into an organization, allowing it to manage its own sub-accounts.
      * @returns AccountResponse Successful Response
      * @throws ApiError
      */
@@ -294,6 +313,7 @@ export class SubAccountService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

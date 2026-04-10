@@ -4,6 +4,9 @@
 /* eslint-disable */
 import type { SuppressedEmailsExportResponse } from './SuppressedEmailsExportResponse';
 export type GetSuppressedEmailsExportResponse = {
+    /**
+     * Export details
+     */
     data: SuppressedEmailsExportResponse;
 };
 

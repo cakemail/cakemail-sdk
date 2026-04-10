@@ -3,8 +3,17 @@
 /* tslint:disable */
 /* eslint-disable */
 export type InterestFullResponse = {
+    /**
+     * Name of the interest
+     */
     name: string;
+    /**
+     * URL-friendly alias for the interest
+     */
     alias?: string;
+    /**
+     * Number of contacts with this interest
+     */
     usage?: number;
 };
 

@@ -3,8 +3,17 @@
 /* tslint:disable */
 /* eslint-disable */
 export type Pagination = {
+    /**
+     * Current page number
+     */
     page?: number;
+    /**
+     * Number of items per page
+     */
     per_page?: number;
+    /**
+     * Total number of items
+     */
     count?: number;
 };
 

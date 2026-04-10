@@ -3,7 +3,13 @@
 /* tslint:disable */
 /* eslint-disable */
 export type CampaignLogExportRequestedBy = {
+    /**
+     * User id
+     */
     id: number;
+    /**
+     * User email
+     */
     email: string;
 };
 
