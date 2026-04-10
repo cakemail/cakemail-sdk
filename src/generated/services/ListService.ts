@@ -26,6 +26,8 @@ import { request as __request } from '../core/request';
 export class ListService {
     /**
      * Show all lists
+     * List all contact lists in the account. Results can be filtered by name
+     * and status, and sorted by name or creation date.
      * @returns ListsResponse Successful Response
      * @throws ApiError
      */
@@ -82,11 +84,15 @@ export class ListService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Create a List
+     * Create a new contact list. A default sender must be specified — this is
+     * the sender identity used for campaigns sent to this list. Lists are
+     * created with double opt-in enabled by default.
      * @returns CreateListResponse Successful Response
      * @throws ApiError
      */
@@ -111,11 +117,14 @@ export class ListService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show a list parameters
+     * Retrieve the full details of a list, including its name, language,
+     * default sender, redirect URLs, webhook configuration, and pages.
      * @returns ListResponse Successful Response
      * @throws ApiError
      */
@@ -141,11 +150,14 @@ export class ListService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Delete a List
+     * Permanently delete a list and all its contacts. This action cannot
+     * be undone. To preserve the data, archive the list instead.
      * @returns DeleteListResponse Successful Response
      * @throws ApiError
      */
@@ -171,11 +183,15 @@ export class ListService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Update a list parameters
+     * Update a list's settings. All fields are optional — only provided fields
+     * are updated. Can change the name, default sender, language, redirect
+     * URLs, and webhook configuration.
      * @returns PatchListResponse Successful Response
      * @throws ApiError
      */
@@ -205,11 +221,14 @@ export class ListService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Accept policy for a list
+     * Accept the anti-spam policy for a list. This acknowledgement is required
+     * before the list can be used for sending campaigns.
      * @returns AcceptListPolicyResponse Successful Response
      * @throws ApiError
      */
@@ -235,11 +254,14 @@ export class ListService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Archive a list
+     * Archive a list, making it inactive. Archived lists retain their contacts
+     * and data but cannot be used for sending campaigns.
      * @returns ArchiveListResponse Successful Response
      * @throws ApiError
      */
@@ -265,10 +287,12 @@ export class ListService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
+     * @deprecated
      * Enable a subscription form endpoint
      * @returns EnableSubscriptionFormEndpointResponse Successful Response
      * @throws ApiError
@@ -298,10 +322,12 @@ export class ListService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
+     * @deprecated
      * Disable a subscription form endpoint
      * @returns DisableSubscriptionFormEndpointResponse Successful Response
      * @throws ApiError
@@ -331,10 +357,12 @@ export class ListService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
+     * @deprecated
      * List subscription form endpoints
      * @returns ListSubscriptionFormEndpointResponse Successful Response
      * @throws ApiError
@@ -373,10 +401,12 @@ export class ListService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
+     * @deprecated
      * Create a subscription form endpoint
      * @returns CreateSubscriptionFormEndpointResponse Successful Response
      * @throws ApiError
@@ -407,10 +437,12 @@ export class ListService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
+     * @deprecated
      * Show a subscription form endpoint
      * @returns ShowSubscriptionFormEndpointResponse Successful Response
      * @throws ApiError
@@ -440,10 +472,12 @@ export class ListService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
+     * @deprecated
      * Delete a subscription form endpoint
      * @returns DeleteSubscriptionFormEndpointResponse Successful Response
      * @throws ApiError
@@ -473,10 +507,12 @@ export class ListService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
+     * @deprecated
      * Patch a subscription form endpoint
      * @returns PatchSubscriptionFormEndpointResponse Successful Response
      * @throws ApiError
@@ -510,6 +546,7 @@ export class ListService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

@@ -18,6 +18,8 @@ import { request as __request } from '../core/request';
 export class SenderService {
     /**
      * Show all senders
+     * List all sender identities configured for the account,
+     * including their confirmation status.
      * @returns SendersResponse Successful Response
      * @throws ApiError
      */
@@ -61,11 +63,15 @@ export class SenderService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Add a sender
+     * Add a new sender identity. A confirmation email is sent to the
+     * specified email address. The sender cannot be used until the
+     * email is confirmed.
      * @returns CreateSenderResponse Successful Response
      * @throws ApiError
      */
@@ -90,11 +96,14 @@ export class SenderService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show a sender details
+     * Retrieve the details of a sender identity,
+     * including name, email, and confirmation status.
      * @returns SenderResponse Successful Response
      * @throws ApiError
      */
@@ -120,11 +129,14 @@ export class SenderService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Delete a sender
+     * Delete a sender identity. Senders currently in use
+     * by active campaigns cannot be deleted.
      * @returns DeleteSenderResponse Successful Response
      * @throws ApiError
      */
@@ -150,11 +162,14 @@ export class SenderService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Update a sender
+     * Update a sender's name. Changing the email address
+     * requires creating a new sender.
      * @returns PatchSenderResponse Successful Response
      * @throws ApiError
      */
@@ -184,11 +199,14 @@ export class SenderService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Confirm a sender
+     * Confirm a sender's email address using the token
+     * received in the confirmation email.
      * @returns ConfirmSenderResponse Successful Response
      * @throws ApiError
      */
@@ -205,11 +223,13 @@ export class SenderService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Resend confirmation email
+     * Resend the confirmation email for an unconfirmed sender.
      * @returns ResendConfirmationEmailResponse Successful Response
      * @throws ApiError
      */
@@ -235,6 +255,7 @@ export class SenderService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

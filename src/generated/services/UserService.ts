@@ -33,6 +33,8 @@ import { request as __request } from '../core/request';
 export class UserService {
     /**
      * Show my user details
+     * Retrieve the profile of the currently authenticated user, including
+     * name, email, language, timezone, and activity timestamps.
      * @returns UserResponse Successful Response
      * @throws ApiError
      */
@@ -42,6 +44,7 @@ export class UserService {
             url: '/users/self',
             errors: {
                 400: `Bad Request`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -72,6 +75,7 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -87,6 +91,7 @@ export class UserService {
             url: '/users/self/reset-password',
             errors: {
                 400: `Bad Request`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -119,6 +124,7 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -141,11 +147,16 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show all users in my account
+     * List all users in the authenticated user's account. Results can be
+     * filtered by status (active, suspended, or pending) and by email address.
+     * Pending users are those who have been invited but have not yet confirmed
+     * their account.
      * @returns UsersResponse Successful Response
      * @throws ApiError
      */
@@ -192,11 +203,18 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Create a user
+     * Create a new user in the account. By default, the user is created in a
+     * pending state and a verification email is sent. The user must confirm
+     * their account by following the link in the email and setting a password.
+     *
+     * Accounts with the appropriate permissions can skip email verification
+     * and create confirmed users directly by providing a password in the request.
      * @returns CreateUserResponse Successful Response
      * @throws ApiError
      */
@@ -224,11 +242,15 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show a user details
+     * Retrieve a user's details by ID. Accepts both confirmed user IDs (numeric)
+     * and pending user IDs (alphanumeric). Pending users are those who have been
+     * invited but have not yet completed email verification.
      * @returns UserResponse Successful Response
      * @throws ApiError
      */
@@ -254,11 +276,14 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Delete a user
+     * Delete a user from the account. Works for both confirmed users (numeric ID)
+     * and pending users (alphanumeric ID) who have not yet completed verification.
      * @returns DeleteUserResponse Successful Response
      * @throws ApiError
      */
@@ -284,11 +309,15 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Update a user
+     * Update a user's profile. All fields are optional — only provided fields
+     * are updated. To change a password, the user's current password must be
+     * verified unless the caller has admin-level override permissions.
      * @returns PatchUserResponse Successful Response
      * @throws ApiError
      */
@@ -318,11 +347,14 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Suspend a user
+     * Suspend a user, preventing them from logging in or performing any actions.
+     * The user's data is preserved and can be restored by unsuspending.
      * @returns SuspendUserResponse Successful Response
      * @throws ApiError
      */
@@ -348,11 +380,14 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Unsuspend a user
+     * Restore a previously suspended user, allowing them to log in and
+     * perform actions again.
      * @returns SuspendUserResponse Successful Response
      * @throws ApiError
      */
@@ -378,11 +413,15 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Confirm a user
+     * Confirm a pending user using the confirmation hash from the verification
+     * email. The user must set a password that meets the account's strength
+     * requirements. Once confirmed, the user can log in and access the platform.
      * @returns ConfirmUserResponse Successful Response
      * @throws ApiError
      */
@@ -404,11 +443,14 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Resend the user verification email
+     * Resend the verification email to a pending user who has not yet confirmed
+     * their account. Rate-limited to prevent abuse.
      * @returns ResendUserVerificationEmailResponse Successful Response
      * @throws ApiError
      */
@@ -434,11 +476,14 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * List active MFA methods
+     * List all multi-factor authentication methods configured for the
+     * authenticated user, including their type and activation status.
      * @returns ListMFAResponse Successful Response
      * @throws ApiError
      */
@@ -465,11 +510,16 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Attach an MFA method
+     * Register a new MFA method for the authenticated user. Currently supports
+     * TOTP (time-based one-time password) via authenticator apps. Returns a
+     * QR code and secret key for setup. The method must be activated with a
+     * valid code before it takes effect.
      * @returns CreateMFAResponse Successful Response
      * @throws ApiError
      */
@@ -486,11 +536,15 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Activate an MFA method
+     * Activate a previously registered MFA method by verifying a code generated
+     * by the authenticator app. Once activated, the user will be required to
+     * complete an MFA challenge on every login.
      * @returns ActivateMFAResponse Successful Response
      * @throws ApiError
      */
@@ -512,11 +566,15 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Get MFA recovery codes
+     * Retrieve the MFA recovery codes for the authenticated user. Recovery codes
+     * are single-use codes that can be used to log in if the user loses access
+     * to their authenticator app. Each code is a 12-character hexadecimal string.
      * @returns RecoveryCodesResponse Successful Response
      * @throws ApiError
      */
@@ -526,11 +584,15 @@ export class UserService {
             url: '/users/self/mfa-recovery-codes',
             errors: {
                 400: `Bad Request`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Get the MFA portal URL
+     * Get a URL to the MFA management portal where the user can manage their
+     * authentication methods. Optionally provide a `return_url` to redirect
+     * the user back after they complete their changes.
      * @returns GetMFAPortalResponse Successful Response
      * @throws ApiError
      */
@@ -548,11 +610,14 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Remove an MFA method
+     * Remove an MFA method from the authenticated user's account. If this is
+     * the user's only active MFA method, MFA will be disabled for their account.
      * @returns DeleteMFAResponse Successful Response
      * @throws ApiError
      */
@@ -570,6 +635,7 @@ export class UserService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

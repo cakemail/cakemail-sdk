@@ -3,6 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type TagFullResponse = {
+    /**
+     * Tag value
+     */
     tag: string;
 };
 

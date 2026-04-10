@@ -3,8 +3,17 @@
 /* tslint:disable */
 /* eslint-disable */
 export type DeleteSegmentResponse = {
+    /**
+     * Segment id
+     */
     id: number;
+    /**
+     * Object type
+     */
     object?: string;
+    /**
+     * Whether the segment was deleted
+     */
     deleted?: boolean;
 };
 

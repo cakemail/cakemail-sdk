@@ -4,6 +4,9 @@
 /* eslint-disable */
 import type { DownloadCampaignsReportsExportFullResponse } from './DownloadCampaignsReportsExportFullResponse';
 export type DownloadCampaignsReportsExportResponse = {
+    /**
+     * Download details
+     */
     data: DownloadCampaignsReportsExportFullResponse;
 };
 

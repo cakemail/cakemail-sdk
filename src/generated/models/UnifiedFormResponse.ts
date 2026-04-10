@@ -2,11 +2,12 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
+import type { EnhancedFormResponse } from './EnhancedFormResponse';
 import type { FormFullResponse } from './FormFullResponse';
-export type PatchFormResponse = {
-    id: string;
-    object?: string;
-    updated?: boolean;
-    data: FormFullResponse;
+export type UnifiedFormResponse = {
+    /**
+     * Form details
+     */
+    data: (FormFullResponse | EnhancedFormResponse);
 };
 

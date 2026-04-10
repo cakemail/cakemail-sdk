@@ -3,7 +3,13 @@
 /* tslint:disable */
 /* eslint-disable */
 export type DownloadContactsExportFullResponse = {
+    /**
+     * Unix timestamp when the download URL expires
+     */
     expires_on: number;
+    /**
+     * Temporary URL to download the export file
+     */
     url: string;
 };
 

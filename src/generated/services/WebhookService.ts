@@ -16,6 +16,7 @@ import { request as __request } from '../core/request';
 export class WebhookService {
     /**
      * List all webhooks
+     * List all webhooks configured for the account, including their event filters and status.
      * @returns ListWebhooksResponse Successful Response
      * @throws ApiError
      */
@@ -51,11 +52,13 @@ export class WebhookService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Create a webhook
+     * Create a new webhook. Specify a destination URL and the event types to subscribe to.
      * @returns CreateWebhookResponse Successful Response
      * @throws ApiError
      */
@@ -80,11 +83,13 @@ export class WebhookService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Archive a webhook
+     * Archive a webhook, stopping event delivery. The webhook can be unarchived later.
      * @returns ArchiveWebhookResponse Successful Response
      * @throws ApiError
      */
@@ -110,11 +115,13 @@ export class WebhookService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Unarchive a webhook
+     * Restore an archived webhook, resuming event delivery.
      * @returns UnArchiveWebhookResponse Successful Response
      * @throws ApiError
      */
@@ -140,11 +147,13 @@ export class WebhookService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show a webhook
+     * Retrieve the details of a webhook, including its URL, event filters, and delivery status.
      * @returns WebhookResponse Successful Response
      * @throws ApiError
      */
@@ -170,11 +179,13 @@ export class WebhookService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Patch a webhook
+     * Update a webhook's URL or event filters.
      * @returns PatchWebhookResponse Successful Response
      * @throws ApiError
      */
@@ -204,6 +215,7 @@ export class WebhookService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

@@ -11,6 +11,9 @@ import { request as __request } from '../core/request';
 export class AccountService {
     /**
      * Show my account details
+     * Retrieve the full details of the authenticated user's account, including
+     * name, address, contact information, usage limits, feature flags, and domain
+     * configuration.
      * @returns AccountResponse Successful Response
      * @throws ApiError
      */
@@ -20,11 +23,16 @@ export class AccountService {
             url: '/accounts/self',
             errors: {
                 400: `Bad Request`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Update my account
+     * Update the authenticated user's account. All fields are optional — only
+     * provided fields are updated. The address is validated against a geocoding
+     * service; if the provided address differs from the geocoded result, warnings
+     * with suggested corrections are included in the response.
      * @returns PatchAccountResponse Successful Response
      * @throws ApiError
      */
@@ -41,11 +49,15 @@ export class AccountService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Convert my account to an Organization
+     * Convert the authenticated user's account into an organization. An
+     * organization account can create and manage sub-accounts, each with
+     * their own users, contacts, and campaigns. This operation is irreversible.
      * @returns AccountResponse Successful Response
      * @throws ApiError
      */
@@ -55,6 +67,7 @@ export class AccountService {
             url: '/accounts/self/convert-to-organization',
             errors: {
                 400: `Bad Request`,
+                500: `Internal Server Error`,
             },
         });
     }

@@ -3,7 +3,13 @@
 /* tslint:disable */
 /* eslint-disable */
 export type AddInterestsToMultipleContactsResponse = {
+    /**
+     * Object type
+     */
     object?: string;
+    /**
+     * Whether interests were added
+     */
     added?: boolean;
 };
 

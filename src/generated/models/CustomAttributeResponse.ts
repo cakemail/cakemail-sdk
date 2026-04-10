@@ -4,6 +4,9 @@
 /* eslint-disable */
 import type { CustomAttributeFullResponse } from './CustomAttributeFullResponse';
 export type CustomAttributeResponse = {
+    /**
+     * Custom attribute details
+     */
     data: CustomAttributeFullResponse;
 };
 

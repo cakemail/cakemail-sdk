@@ -13,6 +13,7 @@ import { request as __request } from '../core/request';
 export class DkimService {
     /**
      * List Dkim Keys
+     * List all DKIM keys configured for the account.
      * @returns DkimKeysResponse Successful Response
      * @throws ApiError
      */
@@ -33,11 +34,14 @@ export class DkimService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Create Dkim Key
+     * Create a new DKIM key for a domain. Returns the DNS records
+     * that must be added to your domain's DNS configuration.
      * @returns CreateDkimResponse Successful Response
      * @throws ApiError
      */
@@ -62,11 +66,14 @@ export class DkimService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Get Dkim Key
+     * Retrieve a DKIM key's details, including the DNS records
+     * that need to be configured.
      * @returns DkimKeyResponse Successful Response
      * @throws ApiError
      */
@@ -92,11 +99,13 @@ export class DkimService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Delete Dkim Key
+     * Delete a DKIM key.
      * @returns DeleteDkimKeyResponse Successful Response
      * @throws ApiError
      */
@@ -122,6 +131,7 @@ export class DkimService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

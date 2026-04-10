@@ -4,6 +4,9 @@
 /* eslint-disable */
 import type { InterestFullResponse } from './InterestFullResponse';
 export type InterestResponse = {
+    /**
+     * Interest details
+     */
     data: InterestFullResponse;
 };
 

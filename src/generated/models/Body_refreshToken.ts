@@ -6,5 +6,6 @@ import type { RefreshGrantType } from './RefreshGrantType';
 export type Body_refreshToken = {
     grant_type?: RefreshGrantType;
     refresh_token: string;
+    expiration_seconds?: number;
 };
 

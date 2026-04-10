@@ -15,6 +15,7 @@ import { request as __request } from '../core/request';
 export class TagsService {
     /**
      * Show a Contact Tag
+     * Retrieve the details of a contact tag.
      * @returns TagResponse Successful Response
      * @throws ApiError
      */
@@ -40,11 +41,13 @@ export class TagsService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Delete a Contact Tag
+     * Delete a contact tag. The tag is removed from all contacts that had it.
      * @returns DeleteTagResponse Successful Response
      * @throws ApiError
      */
@@ -70,11 +73,13 @@ export class TagsService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Edit a Contact Tag
+     * Update a contact tag's name.
      * @returns PatchTagResponse Successful Response
      * @throws ApiError
      */
@@ -104,11 +109,13 @@ export class TagsService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * List Contact Tags
+     * List all contact tags in the account.
      * @returns TagsResponse Successful Response
      * @throws ApiError
      */
@@ -141,11 +148,13 @@ export class TagsService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Create a Contact Tag
+     * Create a new contact tag.
      * @returns CreateTagResponse Successful Response
      * @throws ApiError
      */
@@ -170,6 +179,7 @@ export class TagsService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

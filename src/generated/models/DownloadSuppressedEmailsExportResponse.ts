@@ -4,6 +4,9 @@
 /* eslint-disable */
 import type { DownloadSuppressedEmailsExportFullResponse } from './DownloadSuppressedEmailsExportFullResponse';
 export type DownloadSuppressedEmailsExportResponse = {
+    /**
+     * Download details
+     */
     data: DownloadSuppressedEmailsExportFullResponse;
 };
 

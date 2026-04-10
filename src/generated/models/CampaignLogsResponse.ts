@@ -5,7 +5,13 @@
 import type { CampaignLogResponse } from './CampaignLogResponse';
 import type { PaginationWithCursor } from './PaginationWithCursor';
 export type CampaignLogsResponse = {
+    /**
+     * Pagination details
+     */
     pagination: PaginationWithCursor;
+    /**
+     * List of campaign log entries
+     */
     data: Array<CampaignLogResponse>;
 };
 

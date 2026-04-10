@@ -4,8 +4,17 @@
 /* eslint-disable */
 import type { ContactFullResponse } from './ContactFullResponse';
 export type UnsubscribeContactResponse = {
+    /**
+     * Object type
+     */
     object?: string;
+    /**
+     * Subscription status of the contact
+     */
     subscribed?: boolean;
+    /**
+     * Unsubscribed contact details
+     */
     data: ContactFullResponse;
 };
 

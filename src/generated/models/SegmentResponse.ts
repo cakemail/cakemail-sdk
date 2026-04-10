@@ -4,6 +4,9 @@
 /* eslint-disable */
 import type { SegmentFullResponse } from './SegmentFullResponse';
 export type SegmentResponse = {
+    /**
+     * Segment details
+     */
     data: SegmentFullResponse;
 };
 

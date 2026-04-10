@@ -3,7 +3,13 @@
 /* tslint:disable */
 /* eslint-disable */
 export type ListSenderResponse = {
+    /**
+     * Sender display name
+     */
     name?: string;
+    /**
+     * Sender email address
+     */
     email?: string;
 };
 

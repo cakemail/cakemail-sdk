@@ -7,11 +7,29 @@ import type { SubmitEmailType } from './SubmitEmailType';
 import type { TemplateCustomAttributes } from './TemplateCustomAttributes';
 import type { TemplateId } from './TemplateId';
 export type EmailAPIEmailContent = {
+    /**
+     * Email subject line
+     */
     subject: string;
+    /**
+     * HTML body of the email
+     */
     html?: string;
+    /**
+     * Plain text body of the email
+     */
     text?: string;
+    /**
+     * Template to use for the email content
+     */
     template?: TemplateId;
+    /**
+     * Character encoding for HTML or text content
+     */
     encoding?: Encoding;
+    /**
+     * Custom attributes for template personalization
+     */
     custom_attributes?: Array<TemplateCustomAttributes>;
     /**
      * Type of content.

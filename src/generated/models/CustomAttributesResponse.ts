@@ -5,7 +5,13 @@
 import type { CustomAttributeFullResponse } from './CustomAttributeFullResponse';
 import type { Pagination } from './Pagination';
 export type CustomAttributesResponse = {
+    /**
+     * Pagination metadata
+     */
     pagination: Pagination;
+    /**
+     * List of custom attributes
+     */
     data: Array<CustomAttributeFullResponse>;
 };
 

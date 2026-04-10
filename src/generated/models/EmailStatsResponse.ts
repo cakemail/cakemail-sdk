@@ -4,6 +4,9 @@
 /* eslint-disable */
 import type { EmailStatResponse } from './EmailStatResponse';
 export type EmailStatsResponse = {
+    /**
+     * Email statistics per date
+     */
     data: Array<EmailStatResponse>;
 };
 

@@ -55,11 +55,14 @@ export class TransactionalEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show email stats
+     * Get aggregated email statistics for the legacy email system, including
+     * send counts, opens, clicks, and bounces over a time period.
      * @returns EmailStatsResponse Successful Response
      * @throws ApiError
      */
@@ -92,6 +95,7 @@ export class TransactionalEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -160,6 +164,7 @@ export class TransactionalEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -198,6 +203,7 @@ export class TransactionalEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -236,6 +242,7 @@ export class TransactionalEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -280,6 +287,7 @@ export class TransactionalEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -316,6 +324,7 @@ export class TransactionalEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -348,6 +357,7 @@ export class TransactionalEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -383,6 +393,7 @@ export class TransactionalEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -422,6 +433,7 @@ export class TransactionalEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -461,6 +473,7 @@ export class TransactionalEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -500,6 +513,7 @@ export class TransactionalEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -536,6 +550,7 @@ export class TransactionalEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

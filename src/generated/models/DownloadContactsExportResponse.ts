@@ -4,6 +4,9 @@
 /* eslint-disable */
 import type { DownloadContactsExportFullResponse } from './DownloadContactsExportFullResponse';
 export type DownloadContactsExportResponse = {
+    /**
+     * Download details
+     */
     data: DownloadContactsExportFullResponse;
 };
 

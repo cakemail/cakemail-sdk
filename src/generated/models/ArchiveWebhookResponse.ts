@@ -4,7 +4,13 @@
 /* eslint-disable */
 import type { api__services__webhooks__schemas__Webhook } from './api__services__webhooks__schemas__Webhook';
 export type ArchiveWebhookResponse = {
+    /**
+     * Unique identifier for the webhook
+     */
     id: string;
+    /**
+     * Archived webhook details
+     */
     data: api__services__webhooks__schemas__Webhook;
     object?: string;
     archived?: boolean;

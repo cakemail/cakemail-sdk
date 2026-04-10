@@ -4,8 +4,17 @@
 /* eslint-disable */
 import type { Languages } from './Languages';
 export type CreateSender = {
+    /**
+     * Display name of the sender
+     */
     name: string;
+    /**
+     * Email address of the sender
+     */
     email: string;
+    /**
+     * Language for sender-related communications
+     */
     language?: Languages;
 };
 

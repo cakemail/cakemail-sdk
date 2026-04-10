@@ -6,12 +6,33 @@ import type { FormContent } from './FormContent';
 import type { FormRedirections } from './FormRedirections';
 import type { Languages } from './Languages';
 export type PatchForm = {
+    /**
+     * Name of the form
+     */
     name?: string;
+    /**
+     * Publication status of the form
+     */
     status?: string;
+    /**
+     * HTML content of the form
+     */
     content?: FormContent;
+    /**
+     * Post-action redirect URLs
+     */
     redirections?: FormRedirections;
+    /**
+     * ID of the contact list to subscribe to
+     */
     list_id?: number;
+    /**
+     * Language of the form
+     */
     language?: Languages;
+    /**
+     * Whether to use double opt-in
+     */
     double_opt_in?: boolean;
 };
 

@@ -4,6 +4,9 @@
 /* eslint-disable */
 import type { TagFullResponse } from './TagFullResponse';
 export type TagResponse = {
+    /**
+     * Tag details
+     */
     data: TagFullResponse;
 };
 

@@ -3,7 +3,13 @@
 /* tslint:disable */
 /* eslint-disable */
 export type DeleteSuppressedEmailResponse = {
+    /**
+     * Suppressed email address
+     */
     email: string;
+    /**
+     * Whether the suppression was deleted
+     */
     deleted?: boolean;
 };
 

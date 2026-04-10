@@ -15,6 +15,8 @@ import { request as __request } from '../core/request';
 export class TemplateService {
     /**
      * Show all templates
+     * List all templates in the account. Results can be filtered by name
+     * and sorted by name or creation date.
      * @returns TemplatesResponse Successful Response
      * @throws ApiError
      */
@@ -39,6 +41,7 @@ export class TemplateService {
         /**
          * Valid Terms:
          * - `tag`
+         * - `not_tag`
          * - `name`
          * - `is_owner`
          * - `is_not_owner`
@@ -75,11 +78,14 @@ export class TemplateService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Create a template
+     * Create a new email template with content (HTML, text, and/or JSON),
+     * a subject line, and optional tags for organization.
      * @returns TemplateCreated Successful Response
      * @throws ApiError
      */
@@ -104,11 +110,14 @@ export class TemplateService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Get a template
+     * Retrieve the full details of a template, including its content
+     * (HTML, text, JSON), metadata, tags, and sharing configuration.
      * @returns TemplateResponse Successful Response
      * @throws ApiError
      */
@@ -134,11 +143,14 @@ export class TemplateService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Delete a template
+     * Delete a template. Campaigns that were created from this template
+     * are not affected — they retain their own copy of the content.
      * @returns DeleteTemplateResponse Successful Response
      * @throws ApiError
      */
@@ -164,11 +176,14 @@ export class TemplateService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Update a template
+     * Update a template's name, content, or description. All fields are
+     * optional — only provided fields are updated.
      * @returns PatchTemplateResponse Successful Response
      * @throws ApiError
      */
@@ -198,11 +213,14 @@ export class TemplateService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Render a template
+     * Render a template's HTML content with merge tags replaced. Returns
+     * the final HTML as it would appear when used in a campaign.
      * @returns string Successful Response
      * @throws ApiError
      */
@@ -225,6 +243,7 @@ export class TemplateService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

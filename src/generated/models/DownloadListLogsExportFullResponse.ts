@@ -3,7 +3,13 @@
 /* tslint:disable */
 /* eslint-disable */
 export type DownloadListLogsExportFullResponse = {
+    /**
+     * Download URL expiration date (Unix time)
+     */
     expires_on: number;
+    /**
+     * Download URL
+     */
     url: string;
 };
 

@@ -4,6 +4,9 @@
 /* eslint-disable */
 import type { TemplateFullResponse } from './TemplateFullResponse';
 export type TemplateResponse = {
+    /**
+     * Template details
+     */
     data: TemplateFullResponse;
 };
 

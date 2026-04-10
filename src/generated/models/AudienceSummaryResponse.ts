@@ -3,7 +3,13 @@
 /* tslint:disable */
 /* eslint-disable */
 export type AudienceSummaryResponse = {
+    /**
+     * ID of the target list
+     */
     list_id?: number;
+    /**
+     * ID of the target segment
+     */
     segment_id?: number;
 };
 

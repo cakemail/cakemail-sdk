@@ -17,6 +17,7 @@ import { request as __request } from '../core/request';
 export class SuppressedEmailService {
     /**
      * Show all suppressed emails
+     * List all suppressed email addresses in the account.
      * @returns SuppressedEmailsResponse Successful Response
      * @throws ApiError
      */
@@ -62,11 +63,14 @@ export class SuppressedEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Add a suppressed email
+     * Add an email address to the suppression list. Suppressed addresses
+     * are blocked from receiving any messages across all lists.
      * @returns CreateSuppressedEmailResponse Successful Response
      * @throws ApiError
      */
@@ -91,11 +95,14 @@ export class SuppressedEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Delete a suppressed email
+     * Remove an email address from the suppression list,
+     * allowing it to receive messages again.
      * @returns DeleteSuppressedEmailResponse Successful Response
      * @throws ApiError
      */
@@ -124,6 +131,7 @@ export class SuppressedEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -162,6 +170,7 @@ export class SuppressedEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -191,6 +200,7 @@ export class SuppressedEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -222,6 +232,7 @@ export class SuppressedEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -253,6 +264,7 @@ export class SuppressedEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -284,6 +296,7 @@ export class SuppressedEmailService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

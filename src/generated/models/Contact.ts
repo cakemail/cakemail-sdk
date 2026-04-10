@@ -4,7 +4,13 @@
 /* eslint-disable */
 import type { CustomAttribute } from './CustomAttribute';
 export type Contact = {
+    /**
+     * Contact's email address
+     */
     email: string;
+    /**
+     * Custom attributes to set on the contact
+     */
     custom_attributes?: Array<CustomAttribute>;
 };
 

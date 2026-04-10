@@ -5,7 +5,13 @@
 import type { ListLogsExportFullResponse } from './ListLogsExportFullResponse';
 import type { Pagination } from './Pagination';
 export type ListLogsExportsResponse = {
+    /**
+     * Pagination details
+     */
     pagination: Pagination;
+    /**
+     * List of list log exports
+     */
     data: Array<ListLogsExportFullResponse>;
 };
 

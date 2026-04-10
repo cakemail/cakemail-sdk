@@ -10,6 +10,8 @@ import { request as __request } from '../core/request';
 export class CampaignBlueprintService {
     /**
      * Show all campaign blueprints
+     * List all available campaign blueprints. Blueprints are pre-built
+     * campaign designs that can be used as starting points.
      * @returns CampaignBlueprintsResponse Successful Response
      * @throws ApiError
      */
@@ -31,6 +33,7 @@ export class CampaignBlueprintService {
         /**
          * Valid Terms:
          * - `tag`
+         * - `not_tag`
          * - `name`
          * - `is_owner`
          * - `is_not_owner`
@@ -67,11 +70,14 @@ export class CampaignBlueprintService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Get a campaign blueprint
+     * Retrieve the full details of a campaign blueprint, including its
+     * content and metadata.
      * @returns CampaignBlueprintResponse Successful Response
      * @throws ApiError
      */
@@ -94,11 +100,13 @@ export class CampaignBlueprintService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Render campaign blueprint
+     * Render a campaign blueprint's HTML content for preview.
      * @returns string Successful Response
      * @throws ApiError
      */
@@ -116,6 +124,7 @@ export class CampaignBlueprintService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

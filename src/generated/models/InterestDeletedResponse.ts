@@ -4,8 +4,17 @@
 /* eslint-disable */
 import type { InterestFullResponse } from './InterestFullResponse';
 export type InterestDeletedResponse = {
+    /**
+     * Object type
+     */
     object?: string;
+    /**
+     * Deleted interest details
+     */
     data: InterestFullResponse;
+    /**
+     * Whether the interest was deleted
+     */
     deleted?: boolean;
 };
 

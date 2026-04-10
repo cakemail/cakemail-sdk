@@ -15,6 +15,8 @@ import { request as __request } from '../core/request';
 export class SegmentService {
     /**
      * Show all segments
+     * List all segments defined for a list. Each segment includes its query
+     * definition, the number of campaigns using it, and when it was last used.
      * @returns SegmentsResponse Successful Response
      * @throws ApiError
      */
@@ -63,11 +65,15 @@ export class SegmentService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Create a segment
+     * Create a new segment for a list. The segment query can be defined
+     * using one of three formats: SQL-like expression, FIQL, or JSON.
+     * Exactly one format must be provided.
      * @returns CreateSegmentResponse Successful Response
      * @throws ApiError
      */
@@ -97,11 +103,14 @@ export class SegmentService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show a segment details
+     * Retrieve the full details of a segment, including its query definition
+     * in all available formats (SQL-like, FIQL, and JSON).
      * @returns SegmentResponse Successful Response
      * @throws ApiError
      */
@@ -130,11 +139,14 @@ export class SegmentService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Delete a segment
+     * Delete a segment. Campaigns that were using this segment will no longer
+     * have a segment filter applied.
      * @returns DeleteSegmentResponse Successful Response
      * @throws ApiError
      */
@@ -163,11 +175,14 @@ export class SegmentService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Update a segment
+     * Update a segment's name or query. All fields are optional — only
+     * provided fields are updated. At most one query format can be provided.
      * @returns PatchSegmentResponse Successful Response
      * @throws ApiError
      */
@@ -200,6 +215,7 @@ export class SegmentService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

@@ -4,7 +4,13 @@
 /* eslint-disable */
 import type { Languages } from './Languages';
 export type UpdateSender = {
+    /**
+     * Display name of the sender
+     */
     name?: string;
+    /**
+     * Language for sender-related communications
+     */
     language?: Languages;
 };
 

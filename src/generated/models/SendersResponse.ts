@@ -5,7 +5,13 @@
 import type { Pagination } from './Pagination';
 import type { SenderFullResponse } from './SenderFullResponse';
 export type SendersResponse = {
+    /**
+     * Pagination metadata
+     */
     pagination: Pagination;
+    /**
+     * List of senders
+     */
     data: Array<SenderFullResponse>;
 };
 

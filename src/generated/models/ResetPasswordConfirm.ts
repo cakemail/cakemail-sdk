@@ -3,7 +3,13 @@
 /* tslint:disable */
 /* eslint-disable */
 export type ResetPasswordConfirm = {
+    /**
+     * Password reset token received via email
+     */
     token: string;
+    /**
+     * New password to set
+     */
     password: string;
 };
 

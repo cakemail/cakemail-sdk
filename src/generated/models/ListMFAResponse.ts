@@ -5,7 +5,13 @@
 import type { MFAResponse } from './MFAResponse';
 import type { Pagination } from './Pagination';
 export type ListMFAResponse = {
+    /**
+     * Pagination details
+     */
     pagination: Pagination;
+    /**
+     * List of MFA methods
+     */
     data: Array<MFAResponse>;
 };
 

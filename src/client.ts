@@ -12,9 +12,11 @@ import {
   CustomAttributesClient,
 } from './resources';
 
+// Import configuration bridge
+import { configureOpenAPI } from './configure';
+
 // Import generated services
 import {
-  configureOpenAPI,
   AccountService,
   ActionService,
   CampaignBlueprintService,

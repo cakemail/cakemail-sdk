@@ -3,8 +3,17 @@
 /* tslint:disable */
 /* eslint-disable */
 export type DeleteTagResponse = {
+    /**
+     * Tag value
+     */
     tag: string;
+    /**
+     * Object type
+     */
     object?: string;
+    /**
+     * Whether the tag was deleted
+     */
     deleted?: boolean;
 };
 

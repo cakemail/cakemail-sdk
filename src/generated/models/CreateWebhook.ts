@@ -2,10 +2,10 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { EventType } from './EventType';
 import type { RateLimitPeriod } from './RateLimitPeriod';
+import type { WebhookEventType } from './WebhookEventType';
 export type CreateWebhook = {
-    event: EventType;
+    event: WebhookEventType;
     url: string;
     rate_limit?: number;
     rate_limit_period?: RateLimitPeriod;

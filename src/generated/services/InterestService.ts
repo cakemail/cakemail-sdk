@@ -15,6 +15,7 @@ import { request as __request } from '../core/request';
 export class InterestService {
     /**
      * Show all Interests
+     * List all interests defined for the account.
      * @returns InterestsResponse Successful Response
      * @throws ApiError
      */
@@ -52,11 +53,13 @@ export class InterestService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Create an Interest
+     * Create a new interest category.
      * @returns InterestCreatedResponse Successful Response
      * @throws ApiError
      */
@@ -86,11 +89,13 @@ export class InterestService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Get an Interest
+     * Retrieve the details of an interest.
      * @returns InterestResponse Successful Response
      * @throws ApiError
      */
@@ -119,11 +124,13 @@ export class InterestService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Delete an Interest
+     * Delete an interest. Contacts that had this interest will have it removed.
      * @returns InterestDeletedResponse Successful Response
      * @throws ApiError
      */
@@ -152,11 +159,13 @@ export class InterestService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Update an Interest
+     * Update an interest's name.
      * @returns InterestPatchedResponse Successful Response
      * @throws ApiError
      */
@@ -189,6 +198,7 @@ export class InterestService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

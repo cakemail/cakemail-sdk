@@ -4,6 +4,9 @@
 /* eslint-disable */
 import type { CampaignsReportsExportResponse } from './CampaignsReportsExportResponse';
 export type CreateCampaignsReportsExportResponse = {
+    /**
+     * Created export details
+     */
     data: CampaignsReportsExportResponse;
 };
 

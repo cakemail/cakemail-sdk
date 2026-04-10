@@ -7,7 +7,13 @@ import type { CustomAttributeType } from './CustomAttributeType';
  * One List
  */
 export type CustomAttributeFullResponse = {
+    /**
+     * Name of the custom attribute
+     */
     name?: string;
+    /**
+     * Data type of the custom attribute
+     */
     type?: CustomAttributeType;
 };
 

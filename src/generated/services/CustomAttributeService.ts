@@ -13,6 +13,7 @@ import { request as __request } from '../core/request';
 export class CustomAttributeService {
     /**
      * Show all custom attributes
+     * List all custom attributes defined for the account.
      * @returns CustomAttributesResponse Successful Response
      * @throws ApiError
      */
@@ -50,11 +51,13 @@ export class CustomAttributeService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Create a custom attribute
+     * Define a new custom attribute for contacts.
      * @returns CreateAttributeResponse Successful Response
      * @throws ApiError
      */
@@ -84,11 +87,13 @@ export class CustomAttributeService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show a custom attribute
+     * Retrieve the details of a custom attribute.
      * @returns CustomAttributeResponse Successful Response
      * @throws ApiError
      */
@@ -117,11 +122,13 @@ export class CustomAttributeService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Delete a custom attribute
+     * Delete a custom attribute definition. Existing values on contacts are removed.
      * @returns DeleteCustomAttributeResponse Successful Response
      * @throws ApiError
      */
@@ -153,6 +160,7 @@ export class CustomAttributeService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

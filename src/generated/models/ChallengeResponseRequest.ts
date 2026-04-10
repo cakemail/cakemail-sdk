@@ -7,5 +7,6 @@ export type ChallengeResponseRequest = {
     challenge: string;
     code: string;
     scopes?: Array<Scope>;
+    expiration_seconds?: number;
 };
 

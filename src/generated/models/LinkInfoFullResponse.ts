@@ -3,6 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type LinkInfoFullResponse = {
+    /**
+     * Identifier of the mailing containing this link
+     */
     mailing_id: number;
 };
 

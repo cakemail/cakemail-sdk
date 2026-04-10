@@ -19,6 +19,7 @@ import { request as __request } from '../core/request';
 export class LogService {
     /**
      * Show list logs
+     * Get activity logs for a list, including subscription and unsubscription events.
      * @returns ListLogsResponse Successful Response
      * @throws ApiError
      */
@@ -85,11 +86,13 @@ export class LogService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show campaign logs
+     * Get activity logs for a campaign, including sends, opens, clicks, and bounces.
      * @returns CampaignLogsResponse Successful Response
      * @throws ApiError
      */
@@ -167,6 +170,7 @@ export class LogService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -248,6 +252,7 @@ export class LogService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -291,6 +296,7 @@ export class LogService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -354,6 +360,7 @@ export class LogService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -388,6 +395,7 @@ export class LogService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -431,6 +439,7 @@ export class LogService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -466,6 +475,7 @@ export class LogService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -500,6 +510,7 @@ export class LogService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

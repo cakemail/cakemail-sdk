@@ -4,8 +4,17 @@
 /* eslint-disable */
 import type { MFAType } from './MFAType';
 export type NewTOTPMFAResponse = {
+    /**
+     * MFA method id
+     */
     id: string;
+    /**
+     * MFA type
+     */
     type?: MFAType;
+    /**
+     * MFA method description
+     */
     description?: string;
     /**
      * A base64 encoded inline image of a QR code

@@ -3,7 +3,13 @@
 /* tslint:disable */
 /* eslint-disable */
 export type CustomAttribute = {
+    /**
+     * Attribute name
+     */
     name: string;
+    /**
+     * Attribute value
+     */
     value?: string;
 };
 

@@ -5,9 +5,21 @@
 import type { ContentType } from './ContentType';
 import type { Encoding } from './Encoding';
 export type PatchActionContent = {
+    /**
+     * Email subject line
+     */
     subject?: string;
+    /**
+     * HTML content of the email
+     */
     html?: string;
+    /**
+     * Plain text content of the email
+     */
     text?: string;
+    /**
+     * JSON content of the email (BEE editor format)
+     */
     json?: Record<string, any>;
     type?: ContentType;
     encoding?: Encoding;

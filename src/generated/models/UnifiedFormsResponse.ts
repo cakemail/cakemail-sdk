@@ -4,8 +4,15 @@
 /* eslint-disable */
 import type { FormFullResponse } from './FormFullResponse';
 import type { Pagination } from './Pagination';
-export type FormsResponse = {
+import type { SummaryEnhancedFormResponse } from './SummaryEnhancedFormResponse';
+export type UnifiedFormsResponse = {
+    /**
+     * Pagination metadata
+     */
     pagination: Pagination;
-    data: Array<FormFullResponse>;
+    /**
+     * List of forms
+     */
+    data: Array<(FormFullResponse | SummaryEnhancedFormResponse)>;
 };
 

@@ -5,7 +5,13 @@
 import type { InterestFullResponse } from './InterestFullResponse';
 import type { Pagination } from './Pagination';
 export type InterestsResponse = {
+    /**
+     * Pagination metadata
+     */
     pagination: Pagination;
+    /**
+     * List of interests
+     */
     data: Array<InterestFullResponse>;
 };
 

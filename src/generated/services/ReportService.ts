@@ -19,6 +19,7 @@ import { request as __request } from '../core/request';
 export class ReportService {
     /**
      * Show list report
+     * Get performance statistics for a list over a time period.
      * @returns ListStatsResponse Successful Response
      * @throws ApiError
      */
@@ -44,11 +45,13 @@ export class ReportService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show campaign report
+     * Get detailed delivery and engagement statistics for a campaign.
      * @returns CampaignStatsResponse Successful Response
      * @throws ApiError
      */
@@ -74,11 +77,13 @@ export class ReportService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show campaign links report
+     * Get click statistics for each tracked link in a campaign.
      * @returns CampaignLinksStatsResponse Successful Response
      * @throws ApiError
      */
@@ -133,11 +138,13 @@ export class ReportService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show my account report
+     * Get performance statistics for your own account.
      * @returns AccountStatsResponse Successful Response
      * @throws ApiError
      */
@@ -158,11 +165,13 @@ export class ReportService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Show account report
+     * Get performance statistics for a sub-account.
      * @returns AccountStatsResponse Successful Response
      * @throws ApiError
      */
@@ -188,6 +197,7 @@ export class ReportService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
@@ -221,11 +231,13 @@ export class ReportService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * List campaigns reports exports
+     * List all campaign report export tasks.
      * @returns ListCampaignsReportsExportsResponse Successful Response
      * @throws ApiError
      */
@@ -272,11 +284,13 @@ export class ReportService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Create a campaigns reports export
+     * Create a new campaign report export to CSV.
      * @returns CreateCampaignsReportsExportResponse Successful Response
      * @throws ApiError
      */
@@ -301,11 +315,13 @@ export class ReportService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Get a campaigns reports export
+     * Retrieve the details and status of a campaign report export task.
      * @returns GetCampaignsReportsExportResponse Successful Response
      * @throws ApiError
      */
@@ -331,11 +347,13 @@ export class ReportService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Delete a campaigns report export
+     * Delete a campaign report export.
      * @returns DeleteCampaignsReportsExportResponse Successful Response
      * @throws ApiError
      */
@@ -361,11 +379,13 @@ export class ReportService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Download a campaigns reports export
+     * Get a download link for a completed campaign report export.
      * @returns DownloadCampaignsReportsExportResponse Successful Response
      * @throws ApiError
      */
@@ -391,6 +411,7 @@ export class ReportService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

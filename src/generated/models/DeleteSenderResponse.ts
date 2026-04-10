@@ -3,8 +3,17 @@
 /* tslint:disable */
 /* eslint-disable */
 export type DeleteSenderResponse = {
+    /**
+     * Unique identifier of the deleted sender
+     */
     id: string;
+    /**
+     * Whether the sender was deleted
+     */
     deleted?: boolean;
+    /**
+     * Object type
+     */
     object?: string;
 };
 

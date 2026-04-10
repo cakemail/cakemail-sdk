@@ -11,6 +11,7 @@ import { request as __request } from '../core/request';
 export class LogoService {
     /**
      * Upload a default logo
+     * Upload a new account logo. The logo must be provided as a base64-encoded data URI.
      * @returns UploadLogoResponse Successful Response
      * @throws ApiError
      */
@@ -35,11 +36,13 @@ export class LogoService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }
     /**
      * Delete the default logo
+     * Delete the account logo.
      * @returns DeleteLogoResponse Successful Response
      * @throws ApiError
      */
@@ -60,6 +63,7 @@ export class LogoService {
             errors: {
                 400: `Bad Request`,
                 422: `Validation Error`,
+                500: `Internal Server Error`,
             },
         });
     }

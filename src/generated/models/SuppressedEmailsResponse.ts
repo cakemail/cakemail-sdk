@@ -5,7 +5,13 @@
 import type { Pagination } from './Pagination';
 import type { SuppressedEmailResponse } from './SuppressedEmailResponse';
 export type SuppressedEmailsResponse = {
+    /**
+     * Pagination metadata
+     */
     pagination: Pagination;
+    /**
+     * List of suppressed emails
+     */
     data: Array<SuppressedEmailResponse>;
 };
 

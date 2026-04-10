@@ -3,7 +3,13 @@
 /* tslint:disable */
 /* eslint-disable */
 export type BrowserInfo = {
+    /**
+     * Browser name
+     */
     family?: string;
+    /**
+     * Browser version
+     */
     version?: string;
 };
 
