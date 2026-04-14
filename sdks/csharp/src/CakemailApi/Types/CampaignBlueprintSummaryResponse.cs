@@ -1,0 +1,62 @@
+using System.Text.Json.Serialization;
+using CakemailApi.Core;
+
+#nullable enable
+
+namespace CakemailApi;
+
+public record CampaignBlueprintSummaryResponse
+{
+    /// <summary>
+    /// Unique identifier of the blueprint
+    /// </summary>
+    [JsonPropertyName("id")]
+    public required int Id { get; set; }
+
+    /// <summary>
+    /// Name of the blueprint
+    /// </summary>
+    [JsonPropertyName("name")]
+    public required string Name { get; set; }
+
+    /// <summary>
+    /// Description of the blueprint
+    /// </summary>
+    [JsonPropertyName("description")]
+    public string? Description { get; set; }
+
+    /// <summary>
+    /// Creation timestamp as Unix epoch
+    /// </summary>
+    [JsonPropertyName("created_on")]
+    public required int CreatedOn { get; set; }
+
+    /// <summary>
+    /// Last update timestamp as Unix epoch
+    /// </summary>
+    [JsonPropertyName("updated_on")]
+    public required int UpdatedOn { get; set; }
+
+    /// <summary>
+    /// Tags associated with the blueprint
+    /// </summary>
+    [JsonPropertyName("tags")]
+    public IEnumerable<string>? Tags { get; set; }
+
+    /// <summary>
+    /// Thumbnail URL (deprecated)
+    /// </summary>
+    [JsonPropertyName("thumbnail")]
+    public string? Thumbnail { get; set; }
+
+    /// <summary>
+    /// URL to the blueprint thumbnail image
+    /// </summary>
+    [JsonPropertyName("thumbnail_url")]
+    public string? ThumbnailUrl { get; set; }
+
+    public override string ToString()
+    {
+        return JsonUtils.Serialize(this);
+    }
+}

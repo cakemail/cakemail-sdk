@@ -1,0 +1,54 @@
+api:
+  specs:
+    - openapi: ../openapi.json
+      overrides: overrides.yml
+
+default-group: sdks
+groups:
+  sdks:
+    generators:
+      - name: fernapi/fern-typescript-node-sdk
+        version: 0.39.3
+        output:
+          location: local-file-system
+          path: ../sdks/typescript
+        config:
+          namespaceExport: cakemail_sdk
+          outputSourceFiles: true
+
+      - name: fernapi/fern-python-sdk
+        version: 4.3.10
+        output:
+          location: local-file-system
+          path: ../sdks/python
+        config:
+          client_class_name: CakemailClient
+          package_name: cakemail
+
+      - name: fernapi/fern-go-sdk
+        version: 0.30.0
+        output:
+          location: local-file-system
+          path: ../sdks/go
+        config:
+          module:
+            path: github.com/cakemail/cakemail-go
+
+      - name: fernapi/fern-java-sdk
+        version: 2.11.1
+        output:
+          location: local-file-system
+          path: ../sdks/java
+
+      - name: fernapi/fern-csharp-sdk
+        version: 1.8.1
+        output:
+          location: local-file-system
+          path: ../sdks/csharp
+
+      - name: fernapi/fern-ruby-sdk
+        version: 0.6.2
+        output:
+          location: local-file-system
+          path: ../sdks/ruby
+        config:
