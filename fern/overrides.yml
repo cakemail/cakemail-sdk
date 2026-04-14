@@ -1,0 +1,10 @@
+components:
+  schemas:
+    SubmitEmail:
+      properties:
+        attachment:
+          x-fern-type-name: EmailApiAttachment
+    Email:
+      properties:
+        attachment:
+          x-fern-type-name: TransactionalAttachment

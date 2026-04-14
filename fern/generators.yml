@@ -1,0 +1,17 @@
+api:
+  specs:
+    - openapi: ../openapi.json
+      overrides: overrides.yml
+
+default-group: sdks
+groups:
+  sdks:
+    generators:
+      - name: fernapi/fern-typescript-node-sdk
+        version: 0.39.3
+        output:
+          location: local-file-system
+          path: ../src/generated
+        config:
+          namespaceExport: cakemail_sdk
+          outputSourceFiles: true
